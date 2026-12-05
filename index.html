@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>全真青年道務｜資訊總入口</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fff;--ink:#2b2622;--mute:#7a6f63;--line:#e6dccb;--red:#b5352b;--gold:#c8962e;--blue:#2f6c9e;--green:#3d8a5a;--purple:#7651a3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.6}
+header{background:linear-gradient(135deg,#8c2a22,#b5352b 60%,#c8962e);color:#fff;padding:26px 18px 22px;text-align:center}
+header h1{margin:0;font-size:26px;letter-spacing:2px}
+header p{margin:6px 0 0;opacity:.92;font-size:15px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 16px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px;font:inherit;font-size:16px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sec{margin:22px 0 10px;font-size:15px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:8px}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-left:7px solid var(--c);border-radius:14px;padding:16px 16px 14px;text-decoration:none;color:inherit;box-shadow:0 2px 6px #0000000d;transition:transform .12s,box-shadow .12s;position:relative}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px #00000018}
+.card .top{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.card .ic{font-size:30px;line-height:1}
+.tag{font-size:13px;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:700}
+.new{font-size:12px;background:var(--red);color:#fff;border-radius:6px;padding:0 6px;font-weight:700}
+.card h2{margin:8px 0 4px;font-size:21px;line-height:1.35}
+.card .desc{margin:0;color:#4a4239;font-size:16px}
+.card .who{margin-top:8px;font-size:14px;color:var(--mute)}
+.card .big{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+.card .big div{font-size:13px;color:var(--mute)}
+.card .big b{display:block;font-size:24px;color:var(--c);line-height:1.2}
+.card .go{margin-top:12px;align-self:flex-start;background:var(--c);color:#fff;border-radius:10px;padding:8px 16px;font-weight:700;font-size:16px}
+.card.locked{cursor:default}
+.card.locked .go{background:#aaa}
+.lock{margin-top:10px;display:none;gap:8px}
+.card.locked .lock{display:flex}
+.lock input{flex:1;min-width:0;font:inherit;font-size:16px;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px}
+.lock button{font:inherit;font-size:16px;border:none;background:var(--ink);color:#fff;border-radius:10px;padding:7px 14px;cursor:pointer}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:28px}
+</style>
+</head>
+<body>
+<header>
+  <h1>全真青年道務・資訊總入口</h1>
+  <p>點傳師、助理、幹部專用｜想看什麼，點一下就到</p>
+</header>
+<div class="wrap">
+  <div class="chips" id="chips">
+    <button class="chip on" data-f="all">全部</button>
+    <button class="chip" data-f="next">接下來要辦的</button>
+    <button class="chip" data-f="rally">大會師成果</button>
+  </div>
+  <div id="list"></div>
+  <footer>最新的資訊排在最上面・有新的看板會再加進來</footer>
+</div>
+
+<script>
+/* ===== 看板清單：新的加在最前面就好 ===== */
+// key:true = 需要密碼（網址 #k= 會自動帶過去）
+const ITEMS = [
+  { group:'next', ic:'🧧', c:'--red', tag:'新春團拜', isNew:true,
+    title:'116年新春團拜 工作看板',
+    desc:'甘特圖、各組進度燈號、近期行動、當天流程、組織分工。',
+    who:'各組組長、總幹事看進度',
+    big:'newyear',
+    url:'https://flyshinny.github.io/quanzhen-newyear-board-116/?openExternalBrowser=1' },
+  { group:'rally', ic:'🧭', c:'--purple', tag:'大會師後續', isNew:true, key:true,
+    title:'全真 × 忠恕 青年道務共同規劃',
+    desc:'從大會師回饋看出的五個訊號、各區建制、育樂營專章、116 行事曆與待拍板事項。',
+    who:'點傳師、助理討論方向用',
+    url:'https://flyshinny.github.io/zhongshu-youth-2026-feedback/plan3.html' },
+  { group:'rally', ic:'💬', c:'--blue', tag:'大會師回饋', key:true,
+    title:'回饋看板（共融之夜 × 大會師）',
+    desc:'問卷即時統計：滿意度、各區回覆率、大家寫的心得與建議。',
+    who:'想看大家怎麼說',
+    url:'https://flyshinny.github.io/zhongshu-youth-2026-feedback/dashboard.html' },
+  { group:'rally', ic:'📊', c:'--green', tag:'11/29 大會師',
+    title:'11/29 大會師 出席統計',
+    desc:'各單位出席率、報到時間、年齡分布。',
+    who:'看各單位到齊狀況',
+    big:'attend',
+    url:'https://flyshinny.github.io/zhongshu-youth-1129-attendance/' },
+];
+
+/* ===== 密碼：從網址 #k= 取得，記在這支手機 ===== */
+const KS = 'hubKey';
+let key = (location.hash.match(/k=([^&]+)/) || [])[1] || '';
+try { if (key) localStorage.setItem(KS, key); else key = localStorage.getItem(KS) || ''; } catch(e) {}
+
+function daysTo(y, m, d){
+  const t = new Date(); t.setHours(0,0,0,0);
+  return Math.round((new Date(y, m-1, d) - t) / 864e5);
+}
+function bigHtml(b){
+  if (b === 'newyear'){
+    const n = daysTo(2027, 2, 10);
+    return `<div class="big"><div><b>${n > 0 ? n + ' 天' : n === 0 ? '就是今天' : '已圓滿'}</b>距初五團拜</div><div><b>2/10</b>2027（三）</div></div>`;
+  }
+  if (b === 'attend') return `<div class="big"><div><b>1,125</b>全場人數</div><div><b>92%</b>單位全員到齊</div></div>`;
+  return '';
+}
+function cardHtml(it, i){
+  const locked = it.key && !key;
+  const href = it.key ? (key ? `${it.url}#k=${key}` : '#') : it.url;
+  return `<a class="card${locked ? ' locked' : ''}" style="--c:var(${it.c})" href="${href}" data-i="${i}">
+    <div class="top"><span class="ic">${it.ic}</span><span class="tag">${it.tag}</span>${it.isNew ? '<span class="new">NEW</span>' : ''}</div>
+    <h2>${it.title}</h2>
+    <p class="desc">${it.desc}</p>
+    ${bigHtml(it.big)}
+    <div class="who">👤 ${it.who}</div>
+    <span class="go">${locked ? '🔒 需要密碼' : '點我打開 ›'}</span>
+    <div class="lock"><input placeholder="輸入密碼" autocomplete="off"><button type="button">打開</button></div>
+  </a>`;
+}
+function render(f){
+  const groups = [['next','📌 接下來要辦的'],['rally','🎉 大會師成果與後續']];
+  document.getElementById('list').innerHTML = groups
+    .filter(([g]) => f === 'all' || f === g)
+    .map(([g, name]) => {
+      const cs = ITEMS.map((it, i) => it.group === g ? cardHtml(it, i) : '').join('');
+      return cs ? `<div class="sec">${name}</div><div class="grid">${cs}</div>` : '';
+    }).join('');
+}
+document.getElementById('chips').onclick = e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+  render(b.dataset.f);
+};
+document.getElementById('list').addEventListener('click', e => {
+  const card = e.target.closest('.card.locked'); if (!card) return;
+  e.preventDefault();
+  if (e.target.tagName === 'BUTTON'){
+    const v = card.querySelector('input').value.trim(); if (!v) return;
+    key = v; try { localStorage.setItem(KS, key); } catch(_) {}
+    location.href = ITEMS[card.dataset.i].url + '#k=' + key;
+  } else if (e.target.tagName !== 'INPUT') card.querySelector('input').focus();
+});
+render('all');
+</script>
+</body>
+</html>
