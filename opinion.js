@@ -101,6 +101,12 @@ async function opPost(body) {
 .opfab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;font:700 18px/1.2 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;border:none;border-radius:999px;padding:13px 20px;background:#b5352b;color:#fff;box-shadow:0 4px 14px #0005;cursor:pointer}
 .opfab:hover{filter:brightness(1.08)}
 .opfab small{display:block;font-size:12px;font-weight:400;opacity:.9;margin-top:2px;text-align:center}
+.oppick-bar{position:fixed;left:0;right:0;top:0;z-index:45;background:#2b2622;color:#fff;padding:10px 12px calc(10px);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:700 17px/1.4 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;box-shadow:0 3px 12px #0006}
+.oppick-bar span{flex:1;min-width:180px}
+.oppick-bar button{font:inherit;font-size:15px;border:none;border-radius:999px;padding:7px 13px;cursor:pointer}
+.oppick-bar .all{background:#c8962e;color:#fff}.oppick-bar .no{background:#fff;color:#2b2622}
+body.oppicking *{cursor:pointer!important}
+.oppick-hl{outline:3px solid #f2b705!important;outline-offset:2px;background-color:#fff3b0!important;color:#2b2622!important;border-radius:6px}
 .opm .done a{color:#2f6c9e;font-weight:700}
 .opm .done{text-align:center;padding:24px 6px}.opm .done .big{font-size:56px}
 `;
@@ -113,14 +119,16 @@ function opDue(days) {
 }
 
 /** 打開表單。boards：可選的看板清單（board 沒給時讓人自己選） */
-function openOpinionForm({ board = '', boards = [], onDone } = {}) {
+function openOpinionForm({ board = '', item = '', boards = [], onDone, onClose } = {}) {
   let key = opKey();
   const st = { type: '', role: opGet('role'), sending: false };
   const m = document.createElement('div');
   m.className = 'opm';
-  const boardField = board
-    ? `<div class="sub">關於：<b>${opEsc(board)}</b></div>`
-    : `<label class="t">關於哪一件事？</label><select name="board">${['（整體／其他）'].concat(boards).map(b => `<option>${opEsc(b)}</option>`).join('')}</select>`;
+  const boardField = (board
+    ? `<div class="sub">看板：<b>${opEsc(board)}</b></div>`
+    : `<label class="t">哪一個看板？</label><select name="board">${['（整體／其他）'].concat(boards).map(b => `<option>${opEsc(b)}</option>`).join('')}</select>`)
+    + `<label class="t">📍 關於哪一件事？</label><input name="item" value="${opEsc(item)}" placeholder="${board ? '空白＝整張看板' : '例如：交通組、報到動線（可以不填）'}">`
+    + (item ? '<div class="hint">這是您剛剛點的地方，字可以自己改。</div>' : '');
   m.innerHTML = `<div class="box" role="dialog" aria-label="表示意見">
     <h3>✍️ 我要表示意見</h3>
     ${boardField}
@@ -151,7 +159,7 @@ function openOpinionForm({ board = '', boards = [], onDone } = {}) {
   </div>`;
   document.body.appendChild(m);
   const $ = q => m.querySelector(q);
-  const close = () => m.remove();
+  const close = () => { m.remove(); if (onClose) onClose(); };
   const err = t => { const e = $('.err'); e.textContent = t; e.style.display = t ? 'block' : 'none'; };
 
   m.addEventListener('click', e => {
@@ -171,7 +179,7 @@ function openOpinionForm({ board = '', boards = [], onDone } = {}) {
     const v = n => ($(`[name=${n}]`) || {}).value ? $(`[name=${n}]`).value.trim() : '';
     const body = {
       action: 'add', id: 'D' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      board: board || v('board'), type: st.type, role: st.role, name: v('name'),
+      board: [board || v('board'), v('item').replace(/｜/g, '／')].filter(Boolean).join('｜'), type: st.type, role: st.role, name: v('name'),
       text: v('text'), owner: st.type === '交辦任務' ? v('owner') : '', due: st.type === '交辦任務' ? v('due') : '',
     };
     if (!body.role) return err('請先選您的身分');
@@ -199,7 +207,83 @@ function openOpinionForm({ board = '', boards = [], onDone } = {}) {
 }
 
 /* ---- 看板用：<script src="/quanzhen-youth-hub/opinion.js" data-board="看板名稱"></script>
-        就會在右下角出現「✍️ 表示意見」按鈕 ---- */
+        右下角出現「✍️ 表示意見」→ 點一下頁面上的某件事 → 表單自動帶入那件事 ---- */
+// 依序找：一列表格 → 一條清單 → 燈號／數字卡／項目 → 卡片 → 標題 → 段落（太大的區塊不算）
+const OP_PICK_ORDER = ['tr', 'li', '[class*="light"]', '[class*="kpi"]', '[class*="item"]', '[class*="card"]', 'h2,h3,h4', 'blockquote', 'p'];
+function opClean(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
+function opCut(t, n) { t = opClean(t); return t.length > n ? t.slice(0, n) + '…' : t; }
+function opText(el) { return opClean(el.innerText || el.textContent); }
+function opPickTarget(el) {
+  if (!el || !el.closest || el.closest('.opfab,.oppick-bar,.opm')) return null;
+  for (const sel of OP_PICK_ORDER) {
+    const t = el.closest(sel);
+    if (t && t !== document.body && opText(t).length <= 300) return t;
+  }
+  // 其他排版（例如長條圖的一列）：往外找到「有幾個字、又不會太大」的那一塊
+  for (let t = el; t && t !== document.body; t = t.parentElement) {
+    const n = opText(t).length;
+    if (n > 300) break;
+    if (n >= 8 && (t.children.length > 1 || n >= 14)) return t;
+  }
+  return null;
+}
+// 找這件事上方最近的大標題（h2）
+function opSecName(t) {
+  for (let n = t; n && n !== document.body; n = n.parentElement) {
+    if (n.matches('h2') ) return '';
+    for (let p = n.previousElementSibling; p; p = p.previousElementSibling) {
+      if (p.matches('h2')) return opText(p);
+      const hs = p.querySelectorAll ? p.querySelectorAll('h2') : [];
+      if (hs.length) return opText(hs[hs.length - 1]);
+    }
+  }
+  return '';
+}
+function opLabelOf(t) {
+  const secName = t.querySelector('h2') ? '' : opCut(opSecName(t).replace(/^[一二三四五六七八九十]+、/, '').replace(/（.*$/, ''), 14);
+  let name;
+  if (t.tagName === 'TR') {
+    const cells = [...t.cells].map(c => opText(c.querySelector('b,strong') || c)).filter(x => x && !/^\d+$/.test(x));
+    name = cells.slice(0, 2).join(' ');
+  } else {
+    const b = t.matches('h2,h3,h4') ? t : t.querySelector('h3,h4,b,strong');
+    name = b ? opText(b) : '';
+    if (!name || /^[\d,.%／/\s]+$/.test(name)) name = opText(t);   // 粗體只是數字時，用整塊的字
+  }
+  name = opCut(name, 30);
+  return secName && !name.startsWith(secName) ? `${secName}：${name}` : name;
+}
+function opStartPick(board) {
+  if (document.querySelector('.oppick-bar')) return;
+  let hl = null;
+  const bar = document.createElement('div');
+  bar.className = 'oppick-bar';
+  bar.innerHTML = '<span>👆 請點一下您要說的那一件事</span><button type="button" class="all">整張看板</button><button type="button" class="no">取消</button>';
+  document.body.appendChild(bar);
+  document.body.classList.add('oppicking');
+  const setHl = el => { if (hl) hl.classList.remove('oppick-hl'); hl = el; if (hl) hl.classList.add('oppick-hl'); };
+  const stop = () => {
+    document.removeEventListener('click', onClick, true);
+    document.removeEventListener('mouseover', onOver, true);
+    document.body.classList.remove('oppicking'); bar.remove();
+  };
+  const open = item => { stop(); openOpinionForm({ board, item, onClose: () => setHl(null) }); };
+  const onOver = e => { if (!e.target.closest('.oppick-bar')) setHl(opPickTarget(e.target)); };
+  const onClick = e => {
+    if (e.target.closest('.oppick-bar')) {
+      if (e.target.closest('.all')) { setHl(null); open(''); }
+      else if (e.target.closest('.no')) { setHl(null); stop(); }
+      return;
+    }
+    e.preventDefault(); e.stopPropagation();   // 選擇時不要真的點到連結或按鈕
+    const t = opPickTarget(e.target);
+    if (!t) return;
+    setHl(t); t.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    open(opLabelOf(t));
+  };
+  document.addEventListener('click', onClick, true);
+  document.addEventListener('mouseover', onOver, true);
+}
 (function () {
   const board = OP_SELF && OP_SELF.dataset.board;
   if (!board) return;
@@ -207,7 +291,7 @@ function openOpinionForm({ board = '', boards = [], onDone } = {}) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'opfab';
     b.innerHTML = '✍️ 表示意見<small>點傳師・助理</small>';
-    b.onclick = () => openOpinionForm({ board });
+    b.onclick = () => opStartPick(board);
     document.body.appendChild(b);
     document.body.style.paddingBottom = '90px';   // 頁面最下面的內容不會被按鈕蓋住
   };

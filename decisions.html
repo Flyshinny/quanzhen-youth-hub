@@ -31,6 +31,8 @@ header a{color:#fff;opacity:.85;font-size:14px}
 .light{font-weight:700;color:var(--sc)}
 .badge{border-radius:999px;padding:0 9px;font-weight:700;font-size:14px;background:color-mix(in srgb,var(--tc) 13%,#fff);color:var(--tc)}
 .board{color:var(--mute)}
+.board a{color:var(--blue);font-weight:700;text-decoration:none;white-space:nowrap}
+.what{margin-top:6px;font-size:16px;font-weight:700;color:#4a4239;background:#fff7d9;border-radius:8px;padding:3px 9px;display:inline-block}
 .item .txt{margin:8px 0 4px;font-size:18px;white-space:pre-wrap;word-break:break-word}
 .item .who{font-size:14px;color:var(--mute)}
 .task{margin-top:8px;background:#faf6ee;border-radius:10px;padding:6px 10px;font-size:16px}
@@ -62,7 +64,13 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:24px}
 <div class="wrap" id="app"></div>
 <script src="opinion.js"></script>
 <script>
-const BOARDS = ['116年新春團拜 工作看板', '全真 × 忠恕 青年道務共同規劃', '回饋看板（共融之夜 × 大會師）', '11/29 大會師 出席統計'];
+const BOARD_URL = {
+  '116年新春團拜 工作看板': 'https://flyshinny.github.io/quanzhen-newyear-board-116/',
+  '全真 × 忠恕 青年道務共同規劃': 'https://flyshinny.github.io/zhongshu-youth-2026-feedback/plan4.html',
+  '回饋看板（共融之夜 × 大會師）': 'https://flyshinny.github.io/zhongshu-youth-2026-feedback/dashboard.html',
+  '11/29 大會師 出席統計': 'https://flyshinny.github.io/zhongshu-youth-1129-attendance/',
+};
+const BOARDS = Object.keys(BOARD_URL);
 const SC = { '還沒處理': ['🔴', 'var(--red)'], '處理中': ['🟡', 'var(--yel)'], '完成': ['🟢', 'var(--grn)'] };
 const TYPE = Object.fromEntries(OP_TYPES.map(t => [t.v, t]));
 let key = opKey(), rows = [], updated = '', f = { st: 'open', type: '', mine: false }, showDone = false, openPanel = '';
@@ -122,8 +130,12 @@ function itemHtml(r) {
   const d = daysLeft(r.期限);
   const dueTxt = r.期限 ? `　⏰ ${md(r.期限)} 前${r.狀態 === '完成' ? '' : d < 0 ? `<span class="late">（已超過 ${-d} 天）</span>` : d === 0 ? '<span class="late">（就是今天）</span>' : `（還有 ${d} 天）`}` : '';
   const id = opEsc(r.編號);
+  const [bd, ...rest] = String(r.看板 || '').split('｜'), what = rest.join('／');
+  const url = BOARD_URL[bd];
+  const bdHtml = opEsc(bd) + (url ? ` <a href="${url}${key ? '#k=' + encodeURIComponent(key) : ''}">看原文 ›</a>` : '');
   return `<div class="item" style="--sc:${c}">
-    <div class="top"><span class="light">${ic} ${r.狀態}</span><span class="badge" style="--tc:${t.c}">${t.ic} ${opEsc(r.類型)}</span><span class="board">｜${opEsc(r.看板)}</span></div>
+    <div class="top"><span class="light">${ic} ${r.狀態}</span><span class="badge" style="--tc:${t.c}">${t.ic} ${opEsc(r.類型)}</span><span class="board">｜${bdHtml}</span></div>
+    ${what ? `<div class="what">📍 ${opEsc(what)}</div>` : ''}
     ${r.內容 ? `<div class="txt">${opEsc(r.內容)}</div>` : ''}
     <div class="who">👤 ${opEsc(r.稱呼)}（${opEsc(r.身分)}）・${opEsc(r.填寫時間)}</div>
     ${r.負責人 ? `<div class="task">📌 負責：<b>${opEsc(r.負責人)}</b>${dueTxt}</div>` : ''}
