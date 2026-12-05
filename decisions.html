@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>裁示與交辦追蹤｜全真青年道務</title>
+<style>
+:root{--bg:#f6f1e7;--ink:#2b2622;--mute:#7a6f63;--line:#e6dccb;--red:#b5352b;--yel:#d39b1e;--grn:#3d8a5a;--blue:#2f6c9e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.6}
+header{background:linear-gradient(135deg,#1f3a5a,#2f6c9e 65%,#c8962e);color:#fff;padding:22px 16px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(22px,7vw,28px);letter-spacing:2px}
+header p{margin:6px 0 0;opacity:.9;font-size:15px}
+header a{color:#fff;opacity:.85;font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+.demo{background:#fff6d6;border:1px solid #e9cf7a;border-radius:12px;padding:8px 12px;font-size:15px;margin-bottom:12px}
+.addbtn{display:block;width:100%;font:inherit;font-size:20px;font-weight:700;border:none;border-radius:14px;padding:14px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 3px 8px #b5352b40}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}
+.tile{font:inherit;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;color:var(--ink)}
+.tile b{display:block;font-size:26px;line-height:1.2}
+.tile span{font-size:13px;color:var(--mute)}
+.tile.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
+.chip{flex:none;font:inherit;font-size:15px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.meta{font-size:14px;color:var(--mute);margin:4px 0 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.meta button{font:inherit;font-size:14px;border:none;background:none;color:var(--blue);cursor:pointer;padding:0}
+.item{background:#fff;border:1px solid var(--line);border-left:8px solid var(--sc);border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:0 2px 6px #0000000a}
+.item .top{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+.light{font-weight:700;color:var(--sc)}
+.badge{border-radius:999px;padding:0 9px;font-weight:700;font-size:14px;background:color-mix(in srgb,var(--tc) 13%,#fff);color:var(--tc)}
+.board{color:var(--mute)}
+.item .txt{margin:8px 0 4px;font-size:18px;white-space:pre-wrap;word-break:break-word}
+.item .who{font-size:14px;color:var(--mute)}
+.task{margin-top:8px;background:#faf6ee;border-radius:10px;padding:6px 10px;font-size:16px}
+.late{color:var(--red);font-weight:700}
+.log{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px;font-size:14px;color:#4a4239;white-space:pre-wrap}
+.upd{margin-top:10px;font:inherit;font-size:16px;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.panel{margin-top:10px;background:#faf6ee;border-radius:12px;padding:10px}
+.panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.panel .sbtn{flex:1;min-width:90px;font:inherit;font-size:16px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 6px;cursor:pointer;color:var(--ink)}
+.panel .sbtn.on{border-color:var(--sc2);background:color-mix(in srgb,var(--sc2) 12%,#fff)}
+.panel textarea,.panel input{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid #d9ccb6;border-radius:10px;margin-bottom:8px}
+.panel textarea{min-height:70px}
+.panel .go{width:100%;font:inherit;font-size:17px;font-weight:700;border:none;border-radius:10px;padding:10px;background:var(--ink);color:#fff;cursor:pointer}
+.panel .go:disabled{opacity:.5}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+.lockbox{background:#fff;border-radius:14px;padding:22px 16px;text-align:center;border:1px solid var(--line)}
+.lockbox input{font:inherit;font-size:17px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;width:min(260px,100%)}
+.lockbox button{font:inherit;font-size:17px;border:none;background:var(--ink);color:#fff;border-radius:10px;padding:9px 18px;margin-top:10px;cursor:pointer}
+.more{display:block;width:100%;font:inherit;font-size:16px;border:1.5px dashed var(--line);background:none;border-radius:12px;padding:10px;color:var(--mute);cursor:pointer;margin-top:4px}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>📋 裁示與交辦追蹤</h1>
+  <p>點傳師、助理的意見與交辦事項，都記在這裡</p>
+  <a href="./">‹ 回資訊總入口</a>
+</header>
+<div class="wrap" id="app"></div>
+<script src="opinion.js"></script>
+<script>
+const BOARDS = ['116年新春團拜 工作看板', '全真 × 忠恕 青年道務共同規劃', '回饋看板（共融之夜 × 大會師）', '11/29 大會師 出席統計'];
+const SC = { '還沒處理': ['🔴', 'var(--red)'], '處理中': ['🟡', 'var(--yel)'], '完成': ['🟢', 'var(--grn)'] };
+const TYPE = Object.fromEntries(OP_TYPES.map(t => [t.v, t]));
+let key = opKey(), rows = [], updated = '', f = { st: 'open', type: '', mine: false }, showDone = false, openPanel = '';
+const app = document.getElementById('app');
+
+function daysLeft(due) {
+  if (!due) return null;
+  const m = due.match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/); if (!m) return null;
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.round((new Date(+m[1], m[2] - 1, +m[3]) - t) / 864e5);
+}
+function md(due) { const m = due.match(/\d{4}\D(\d{1,2})\D(\d{1,2})/); return m ? `${+m[1]}/${+m[2]}` : due; }
+function isLate(r) { const d = daysLeft(r.期限); return r.狀態 !== '完成' && d !== null && d < 0; }
+function isMine(r) { const n = opGet('name'); return !!n && (r.負責人 || '').includes(n.replace(/點傳師|助理/g, '') || n); }
+
+function render() {
+  if (!key && !OP_DEMO) {
+    app.innerHTML = `<div class="lockbox"><div style="font-size:40px">🔒</div><p>這一頁只給點傳師、助理、幹部看<br>請輸入幹部密碼</p>
+      <input id="pw" placeholder="輸入密碼" autocomplete="off"><br><button id="pwgo">打開</button></div>`;
+    document.getElementById('pwgo').onclick = () => { const v = document.getElementById('pw').value.trim(); if (v) { key = v; opSet('key', v); load(); } };
+    return;
+  }
+  const cnt = { open: 0, '還沒處理': 0, '處理中': 0, '完成': 0, late: 0 };
+  rows.forEach(r => { cnt[r.狀態] = (cnt[r.狀態] || 0) + 1; if (r.狀態 !== '完成') cnt.open++; if (isLate(r)) cnt.late++; });
+  let list = rows.filter(r => (!f.type || r.類型 === f.type) && (!f.mine || isMine(r)));
+  if (f.st === 'late') list = list.filter(isLate);
+  else if (f.st !== 'open' && f.st !== 'all') list = list.filter(r => r.狀態 === f.st);
+  const order = { '還沒處理': 0, '處理中': 1, '完成': 2 };
+  list.sort((a, b) => (order[a.狀態] - order[b.狀態]) ||
+    ((daysLeft(a.期限) ?? 9999) - (daysLeft(b.期限) ?? 9999)) || (b.填寫時間 > a.填寫時間 ? 1 : -1));
+  const open = list.filter(r => r.狀態 !== '完成'), done = list.filter(r => r.狀態 === '完成');
+  const showList = f.st === 'open' ? open : list;
+  const tile = (k, ic, label, n) => `<button class="tile${f.st === k ? ' on' : ''}" data-st="${k}"><b>${ic} ${n}</b><span>${label}</span></button>`;
+  app.innerHTML = `
+    ${OP_DEMO ? '<div class="demo">🧪 <b>示範模式</b>：下面是假資料，您送出或更新的內容只存在這支手機。正式上線後就會大家共用。</div>' : ''}
+    <button class="addbtn" id="add">✍️ 我要表示意見／交辦事情</button>
+    <div class="tiles">
+      ${tile('還沒處理', '🔴', '還沒處理', cnt['還沒處理'])}
+      ${tile('處理中', '🟡', '處理中', cnt['處理中'])}
+      ${tile('完成', '🟢', '完成', cnt['完成'])}
+      ${tile('late', '⏰', '超過期限', cnt.late)}
+    </div>
+    <div class="chips">
+      <button class="chip${f.st === 'open' && !f.type && !f.mine ? ' on' : ''}" data-reset>還沒完成的</button>
+      <button class="chip${f.st === 'all' ? ' on' : ''}" data-st="all">全部 ${rows.length}</button>
+      <button class="chip${f.mine ? ' on' : ''}" data-mine>🙋 交辦給我的</button>
+      ${OP_TYPES.map(t => `<button class="chip${f.type === t.v ? ' on' : ''}" data-type="${t.v}">${t.ic} ${t.v}</button>`).join('')}
+    </div>
+    <div class="meta"><span>${updated ? '更新時間 ' + updated : ''}</span><button id="reload">🔄 重新整理</button></div>
+    ${showList.length ? showList.map(itemHtml).join('') : `<div class="empty">${f.st === 'open' ? '🎉 目前沒有待處理的事項' : '這裡目前沒有資料'}</div>`}
+    ${f.st === 'open' && done.length ? (showDone ? done.map(itemHtml).join('') : `<button class="more" id="showdone">🟢 已完成的 ${done.length} 件（點我展開）</button>`) : ''}
+  `;
+}
+function itemHtml(r) {
+  const [ic, c] = SC[r.狀態] || SC['還沒處理'];
+  const t = TYPE[r.類型] || { ic: '💬', c: '#7a6f63' };
+  const d = daysLeft(r.期限);
+  const dueTxt = r.期限 ? `　⏰ ${md(r.期限)} 前${r.狀態 === '完成' ? '' : d < 0 ? `<span class="late">（已超過 ${-d} 天）</span>` : d === 0 ? '<span class="late">（就是今天）</span>' : `（還有 ${d} 天）`}` : '';
+  const id = opEsc(r.編號);
+  return `<div class="item" style="--sc:${c}">
+    <div class="top"><span class="light">${ic} ${r.狀態}</span><span class="badge" style="--tc:${t.c}">${t.ic} ${opEsc(r.類型)}</span><span class="board">｜${opEsc(r.看板)}</span></div>
+    ${r.內容 ? `<div class="txt">${opEsc(r.內容)}</div>` : ''}
+    <div class="who">👤 ${opEsc(r.稱呼)}（${opEsc(r.身分)}）・${opEsc(r.填寫時間)}</div>
+    ${r.負責人 ? `<div class="task">📌 負責：<b>${opEsc(r.負責人)}</b>${dueTxt}</div>` : ''}
+    ${r.處理紀錄 ? `<div class="log">📝 處理紀錄\n${opEsc(r.處理紀錄)}</div>` : ''}
+    ${openPanel === r.編號 ? panelHtml(r) : `<button class="upd" data-upd="${id}">更新進度／回覆</button>`}
+  </div>`;
+}
+function panelHtml(r) {
+  return `<div class="panel" data-id="${opEsc(r.編號)}">
+    <div class="row">${Object.entries(SC).map(([s, [ic, c]]) => `<button class="sbtn${r.狀態 === s ? ' on' : ''}" style="--sc2:${c}" data-s="${s}">${ic} ${s}</button>`).join('')}</div>
+    <textarea placeholder="想補充的話（可以不寫）例如：已經聯絡各區、預計下週完成"></textarea>
+    <input class="nm" placeholder="您的稱呼" value="${opEsc(opGet('name'))}">
+    <button class="go">送出更新</button>
+    <div style="text-align:center;margin-top:6px"><button class="meta" style="border:none;background:none;color:var(--mute);font:inherit;cursor:pointer" data-cancel>取消</button></div>
+  </div>`;
+}
+
+app.addEventListener('click', async e => {
+  const el = e.target.closest('button'); if (!el) return;
+  if (el.id === 'add') return openOpinionForm({ boards: BOARDS, onDone: load });
+  if (el.id === 'reload') return load();
+  if (el.id === 'showdone') { showDone = true; return render(); }
+  if ('reset' in el.dataset) { f = { st: 'open', type: '', mine: false }; return render(); }
+  if ('mine' in el.dataset) {
+    if (!opGet('name')) { const n = prompt('請輸入您的稱呼（跟交辦時寫的一樣）'); if (!n) return; opSet('name', n.trim()); }
+    f.mine = !f.mine; return render();
+  }
+  if (el.dataset.type) { f.type = f.type === el.dataset.type ? '' : el.dataset.type; return render(); }
+  if (el.dataset.st) { f.st = f.st === el.dataset.st ? 'open' : el.dataset.st; return render(); }
+  if (el.dataset.upd) { openPanel = el.dataset.upd; render(); return; }
+  if ('cancel' in el.dataset) { openPanel = ''; return render(); }
+  const p = el.closest('.panel'); if (!p) return;
+  if (el.dataset.s) { p.querySelectorAll('.sbtn').forEach(b => b.classList.toggle('on', b === el)); p.dataset.pick = el.dataset.s; return; }
+  if (el.classList.contains('go')) {
+    const r = rows.find(x => x.編號 === p.dataset.id);
+    const status = p.dataset.pick && p.dataset.pick !== r.狀態 ? p.dataset.pick : '';
+    const note = p.querySelector('textarea').value.trim(), name = p.querySelector('.nm').value.trim();
+    if (!status && !note) return alert('請點選新的燈號，或寫一句補充');
+    if (!name) return alert('請留下您的稱呼');
+    el.disabled = true; el.textContent = '送出中…';
+    try {
+      const res = await opPost({ k: key, action: 'status', id: r.編號, status, note, name });
+      if (!res.ok) throw 0;
+      opSet('name', name); openPanel = ''; load();
+    } catch (_) { alert('沒有送成功，請再試一次'); el.disabled = false; el.textContent = '送出更新'; }
+  }
+});
+
+async function load() {
+  if (!key && !OP_DEMO) return render();
+  try {
+    const r = await opList(key);
+    if (!r.ok) { if (r.msg === 'key') { key = ''; opSet('key', ''); alert('密碼不對，請重新輸入'); } return render(); }
+    rows = r.rows; updated = r.now;
+  } catch (_) { updated = '⚠️ 網路不通，顯示的是上次的資料'; }
+  render();
+}
+app.innerHTML = '<div class="empty">讀取中…</div>';
+load();
+setInterval(() => { if (!openPanel && !document.querySelector('.opm')) load(); }, 120000);
+</script>
+</body>
+</html>

@@ -56,6 +56,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:28px}
 <div class="wrap">
   <div class="chips" id="chips">
     <button class="chip on" data-f="all">全部</button>
+    <button class="chip" data-f="act">裁示交辦</button>
     <button class="chip" data-f="next">接下來要辦的</button>
     <button class="chip" data-f="rally">大會師成果</button>
   </div>
@@ -63,10 +64,18 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:28px}
   <footer>最新的資訊排在最上面・有新的看板會再加進來</footer>
 </div>
 
+<script src="opinion.js"></script>
 <script>
 /* ===== 看板清單：新的加在最前面就好 ===== */
 // key:true = 需要密碼（網址 #k= 會自動帶過去）
 const ITEMS = [
+  { group:'act', ic:'📋', c:'--blue', tag:'裁示交辦', isNew:true, key:true,
+    title:'裁示與交辦追蹤',
+    desc:'點傳師、助理看完各看板後的意見與交辦事項，燈號顯示處理進度。',
+    who:'點傳師、助理下指示；負責的人回報進度',
+    big:'todo',
+    line:'📋 裁示與交辦追蹤\n點傳師、助理的意見和交辦事項都整理在這裡，負責的同修處理後請點「更新進度」，燈號就會變色 🙏',
+    url:'decisions.html' },
   { group:'next', ic:'🧧', c:'--red', tag:'新春團拜', isNew:true,
     title:'116年新春團拜 工作看板',
     desc:'甘特圖、各組進度燈號、近期行動、當天流程、組織分工。',
@@ -109,6 +118,7 @@ function bigHtml(b){
     const n = daysTo(2027, 2, 10);
     return `<div class="big"><div><b>${n > 0 ? n + ' 天' : n === 0 ? '就是今天' : '已圓滿'}</b>距初五團拜</div><div><b>2/10</b>2027（三）</div></div>`;
   }
+  if (b === 'todo') return `<div class="big" id="todoBig"><div><b>…</b>還沒處理</div><div><b>…</b>處理中</div></div>`;
   if (b === 'attend') return `<div class="big"><div><b>1,125</b>全場人數</div><div><b>92%</b>單位全員到齊</div></div>`;
   return '';
 }
@@ -127,7 +137,7 @@ function cardHtml(it, i){
 }
 /* ===== 用 LINE 分享單一看板 ===== */
 function shareLink(it){
-  let u = it.url;
+  let u = new URL(it.url, location.href).href;
   if (!/openExternalBrowser/.test(u)) u += (u.includes('?') ? '&' : '?') + 'openExternalBrowser=1';
   if (it.key && key) u += '#k=' + key;
   return u;
@@ -138,7 +148,7 @@ function shareLine(it){
   location.href = 'https://line.me/R/share?text=' + encodeURIComponent(txt);
 }
 function render(f){
-  const groups = [['next','📌 接下來要辦的'],['rally','🎉 大會師成果與後續']];
+  const groups = [['act','📋 裁示與交辦'],['next','📌 接下來要辦的'],['rally','🎉 大會師成果與後續']];
   document.getElementById('list').innerHTML = groups
     .filter(([g]) => f === 'all' || f === g)
     .map(([g, name]) => {
@@ -149,7 +159,7 @@ function render(f){
 document.getElementById('chips').onclick = e => {
   const b = e.target.closest('.chip'); if (!b) return;
   document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
-  render(b.dataset.f);
+  render(b.dataset.f); loadTodo();
 };
 document.getElementById('list').addEventListener('click', e => {
   const sb = e.target.closest('.share');
@@ -162,7 +172,17 @@ document.getElementById('list').addEventListener('click', e => {
     location.href = ITEMS[card.dataset.i].url + '#k=' + key;
   } else if (e.target.tagName !== 'INPUT') card.querySelector('input').focus();
 });
+/* ===== 裁示交辦卡片：顯示還沒處理幾件 ===== */
+async function loadTodo(){
+  const box = document.getElementById('todoBig'); if (!box || (!key && !OP_DEMO)) return;
+  try {
+    const r = await opList(key); if (!r.ok) return;
+    const n = s => r.rows.filter(x => x.狀態 === s).length;
+    box.innerHTML = `<div><b>${n('還沒處理')} 件</b>🔴 還沒處理</div><div><b>${n('處理中')} 件</b>🟡 處理中</div>`;
+  } catch(_) {}
+}
 render('all');
+loadTodo();
 </script>
 </body>
 </html>
