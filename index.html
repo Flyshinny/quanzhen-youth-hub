@@ -33,6 +33,10 @@ header p{margin:6px 0 0;opacity:.92;font-size:15px}
 .card .big div{font-size:13px;color:var(--mute)}
 .card .big b{display:block;font-size:24px;color:var(--c);line-height:1.2}
 .card .go{margin-top:12px;align-self:flex-start;background:var(--c);color:#fff;border-radius:10px;padding:8px 16px;font-weight:700;font-size:16px}
+.acts{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.acts .go{margin-top:0}
+.share{font:inherit;font-size:16px;font-weight:700;border:none;border-radius:10px;padding:8px 14px;background:#06C755;color:#fff;cursor:pointer}
+.share:hover{filter:brightness(1.07)}
 .card.locked{cursor:default}
 .card.locked .go{background:#aaa}
 .lock{margin-top:10px;display:none;gap:8px}
@@ -67,22 +71,26 @@ const ITEMS = [
     desc:'甘特圖、各組進度燈號、近期行動、當天流程、組織分工。',
     who:'各組組長、總幹事看進度',
     big:'newyear',
+    line:'🧧 116年新春團拜 工作看板\n各組進度、近期要做的事、當天流程都整理在這裡，距離初五團拜還有 {days} 天，請各組組長撥空點開看看，一起掌握進度 🙏',
     url:'https://flyshinny.github.io/quanzhen-newyear-board-116/?openExternalBrowser=1' },
   { group:'rally', ic:'🧭', c:'--purple', tag:'大會師後續', isNew:true, key:true,
     title:'全真 × 忠恕 青年道務共同規劃',
     desc:'從大會師回饋看出的五個訊號、各區建制與共辦、116 行事曆、提案與待拍板事項。',
     who:'點傳師、助理討論方向用',
+    line:'🧭 全真 × 忠恕 青年道務共同規劃\n從大會師回饋整理出五個訊號，以及 116 年的建制、行事曆與提案，最後有幾件事需要點傳師們一起拍板，請撥空看看 🙏',
     url:'https://flyshinny.github.io/zhongshu-youth-2026-feedback/plan4.html' },
   { group:'rally', ic:'💬', c:'--blue', tag:'大會師回饋', key:true,
     title:'回饋看板（共融之夜 × 大會師）',
     desc:'問卷即時統計：滿意度、各區回覆率、大家寫的心得與建議。',
     who:'想看大家怎麼說',
+    line:'💬 共融之夜 × 大會師 回饋看板\n大家的滿意度、心得和建議都整理好了，數字會隨問卷即時更新，歡迎點開看看大家怎麼說 😊',
     url:'https://flyshinny.github.io/zhongshu-youth-2026-feedback/dashboard.html' },
   { group:'rally', ic:'📊', c:'--green', tag:'11/29 大會師',
     title:'11/29 大會師 出席統計',
     desc:'各單位出席率、報到時間、年齡分布。',
     who:'看各單位到齊狀況',
     big:'attend',
+    line:'📊 11/29 青年大會師 出席統計\n全場 1,125 人、92% 單位全員到齊！各單位出席率、報到時間都在這裡，感恩大家的護持與成全 🙏',
     url:'https://flyshinny.github.io/zhongshu-youth-1129-attendance/' },
 ];
 
@@ -112,9 +120,21 @@ function cardHtml(it, i){
     <p class="desc">${it.desc}</p>
     ${bigHtml(it.big)}
     <div class="who">👤 ${it.who}</div>
-    <span class="go">${locked ? '🔒 需要密碼' : '點我打開 ›'}</span>
+    <div class="acts"><span class="go">${locked ? '🔒 需要密碼' : '點我打開 ›'}</span><button type="button" class="share">💚 用 LINE 分享</button></div>
     <div class="lock"><input placeholder="輸入密碼" autocomplete="off"><button type="button">打開</button></div>
   </a>`;
+}
+/* ===== 用 LINE 分享單一看板 ===== */
+function shareLink(it){
+  let u = it.url;
+  if (!/openExternalBrowser/.test(u)) u += (u.includes('?') ? '&' : '?') + 'openExternalBrowser=1';
+  if (it.key && key) u += '#k=' + key;
+  return u;
+}
+function shareLine(it){
+  const n = daysTo(2027, 2, 10);
+  const txt = it.line.replace('{days}', Math.max(n, 0)) + '\n👉 ' + shareLink(it);
+  location.href = 'https://line.me/R/share?text=' + encodeURIComponent(txt);
 }
 function render(f){
   const groups = [['next','📌 接下來要辦的'],['rally','🎉 大會師成果與後續']];
@@ -131,6 +151,8 @@ document.getElementById('chips').onclick = e => {
   render(b.dataset.f);
 };
 document.getElementById('list').addEventListener('click', e => {
+  const sb = e.target.closest('.share');
+  if (sb){ e.preventDefault(); e.stopPropagation(); shareLine(ITEMS[sb.closest('.card').dataset.i]); return; }
   const card = e.target.closest('.card.locked'); if (!card) return;
   e.preventDefault();
   if (e.target.tagName === 'BUTTON'){
