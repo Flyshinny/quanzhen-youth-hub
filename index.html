@@ -10,8 +10,9 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.6}
 header{background:linear-gradient(135deg,#8c2a22,#b5352b 60%,#c8962e);color:#fff;padding:26px 18px 22px;text-align:center}
-header h1{margin:0;font-size:26px;letter-spacing:2px}
-header p{margin:6px 0 0;opacity:.92;font-size:15px}
+header h1{margin:0;font-size:clamp(22px,7vw,30px);letter-spacing:2px;line-height:1.35}
+header .ln{display:inline-block;white-space:nowrap}
+header p{margin:8px 0 0;opacity:.92;font-size:clamp(13px,4vw,16px);line-height:1.5}
 .wrap{max-width:860px;margin:0 auto;padding:16px 14px 40px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 16px}
 .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px;font:inherit;font-size:16px;cursor:pointer}
@@ -49,8 +50,8 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:28px}
 </head>
 <body>
 <header>
-  <h1>全真青年道務・資訊總入口</h1>
-  <p>點傳師、助理、幹部專用｜想看什麼，點一下就到</p>
+  <h1><span class="ln">全真青年道務</span><br><span class="ln">資訊總入口</span></h1>
+  <p><span class="ln">點傳師、助理、幹部專用</span><br><span class="ln">想看什麼，點一下就到</span></p>
 </header>
 <div class="wrap">
   <div class="chips" id="chips">
