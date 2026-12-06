@@ -22,7 +22,7 @@ header p{margin:8px 0 0;font-size:clamp(14px,4vw,16px);opacity:.95}
 .box h2{margin:0 0 8px;font-size:19px}
 .box ol{margin:0;padding-left:22px}
 .box li{margin:4px 0}
-.warn{background:#fff6e5;border-color:#f0c879}
+.ok{background:#eaf7ec;border-color:#9fd3a8}
 .sec{margin:22px 0 10px;font-size:15px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:8px}
 .sec:after{content:"";flex:1;height:1px;background:var(--line)}
 .grid{display:grid;grid-template-columns:1fr;gap:12px}
@@ -48,25 +48,25 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:24px}
 </header>
 <div class="wrap">
   <div class="sum">
-    <div><b style="color:var(--red)">4</b>🔴 等決定</div>
-    <div><b style="color:var(--yel)">4</b>🟡 進行中</div>
+    <div><b style="color:var(--red)">3</b>🔴 等決定</div>
+    <div><b style="color:var(--yel)">5</b>🟡 進行中</div>
     <div><b style="color:var(--grn)">0</b>🟢 已完成</div>
   </div>
 
   <div class="box">
     <h2>⏰ 最急的 3 件事</h2>
     <ol>
-      <li>選定<b>園遊券</b>用哪一版，才能請廠商估價</li>
+      <li><b>園遊券</b>請廠商估價（面額已確定）</li>
       <li>決定<b>帳篷</b>用哪一家（便宜的那家可省約 2.75 萬）</li>
       <li>繼續招募<b>摸彩獎品</b>（現在 58 份，目標 300 份）</li>
     </ol>
   </div>
 
-  <div class="box warn">
-    <h2>⚠️ 設計稿要注意</h2>
+  <div class="box ok">
+    <h2>✅ 已確認（12/6）</h2>
     <ol>
-      <li>園遊券設計稿 30＋30＋20＋20＋10＝<b>110 元</b>，不是 100 元</li>
-      <li>摸彩券、園遊券印「<b>117年</b>」，活動是 <b>116年</b>，要改</li>
+      <li>園遊券面額 <b>30・30・20・10・10，合計 100 元</b></li>
+      <li>活動年度是 <b>116 年</b></li>
     </ol>
   </div>
 
@@ -107,7 +107,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:24px}
 <script>
 const S = { r:['🔴 等決定','var(--red)'], y:['🟡 進行中','var(--yel)'], g:['🟢 完成','var(--grn)'] };
 const ITEMS = [
-  { s:'r', t:'🎟️ 100 元園遊券', now:'已有設計稿；另有手繪 A 案（50/20/10/10/10）、B 案（30/30/20/10/10），每格 5 公分見方、一條長 25 公分', todo:'請大家盡快選定，才能請廠商估價', who:'錦坤' },
+  { s:'y', t:'🎟️ 100 元園遊券', now:'已確定面額 30・30・20・10・10（合計 100 元），每格 5 公分見方、一條長 25 公分', todo:'請廠商估價', who:'錦坤' },
   { s:'r', t:'🎁 摸彩獎品', now:'目前只有益琳助理提供的環保吸管 58 份；預算暫定 300 份、約 12.5 萬元', todo:'請各年道親推薦獎品', who:'錦坤、各年道親' },
   { s:'r', t:'🏷️ 券上的主題標題', now:'兩種券都印「寒冬送暖」，海報是「龜山有愛・全真有心」', todo:'要不要配合大會主題？如果要，可能得等公所招標後的設計版本', who:'待討論' },
   { s:'y', t:'⛺ 帳篷、場地設備', now:'兩家已報價，群眾帆布比品嘉便宜約 27,500 元', todo:'決定用哪一家；預算表也要跟著改', who:'錦坤' },
