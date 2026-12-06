@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>嘉年華園遊會｜工作進度</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fff;--ink:#2b2622;--mute:#7a6f63;--line:#e6dccb;--red:#c0392b;--yel:#d89b0c;--grn:#3d8a5a;--org:#e0742a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.6}
+header{background:linear-gradient(135deg,#2e8b3e,#5bb04a 55%,#f0a93a);color:#fff;padding:24px 16px 20px;text-align:center}
+header h1{margin:0;font-size:clamp(22px,7vw,30px);letter-spacing:2px;line-height:1.35}
+header .ln{display:inline-block;white-space:nowrap}
+header p{margin:8px 0 0;font-size:clamp(14px,4vw,16px);opacity:.95}
+.back{display:inline-block;margin-top:10px;color:#fff;font-size:15px;text-decoration:none;border:1px solid #ffffffaa;border-radius:999px;padding:3px 12px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.sum div{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 4px;font-size:14px;color:var(--mute)}
+.sum b{display:block;font-size:26px;line-height:1.2}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.box h2{margin:0 0 8px;font-size:19px}
+.box ol{margin:0;padding-left:22px}
+.box li{margin:4px 0}
+.warn{background:#fff6e5;border-color:#f0c879}
+.sec{margin:22px 0 10px;font-size:15px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:8px}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.item{background:#fff;border:1px solid var(--line);border-left:7px solid var(--sc);border-radius:14px;padding:14px 16px}
+.item .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.item h3{margin:0;font-size:19px}
+.light{font-size:14px;font-weight:700;color:var(--sc);white-space:nowrap}
+.item .row{margin-top:6px;font-size:16px}
+.item .row span{color:var(--mute);font-size:14px;margin-right:4px}
+.item .who{margin-top:8px;font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+td.n{text-align:right;white-space:nowrap}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:24px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="ln">龜山有愛・全真有心</span><br><span class="ln">嘉年華園遊會 工作進度</span></h1>
+  <p><span class="ln">116年1月17日（日）9:00–16:00</span>　<span class="ln">龜山區公所</span></p>
+  <a class="back" href="./">‹ 回資訊總入口</a>
+</header>
+<div class="wrap">
+  <div class="sum">
+    <div><b style="color:var(--red)">4</b>🔴 等決定</div>
+    <div><b style="color:var(--yel)">4</b>🟡 進行中</div>
+    <div><b style="color:var(--grn)">0</b>🟢 已完成</div>
+  </div>
+
+  <div class="box">
+    <h2>⏰ 最急的 3 件事</h2>
+    <ol>
+      <li>選定<b>園遊券</b>用哪一版，才能請廠商估價</li>
+      <li>決定<b>帳篷</b>用哪一家（便宜的那家可省約 2.75 萬）</li>
+      <li>繼續招募<b>摸彩獎品</b>（現在 58 份，目標 300 份）</li>
+    </ol>
+  </div>
+
+  <div class="box warn">
+    <h2>⚠️ 設計稿要注意</h2>
+    <ol>
+      <li>園遊券設計稿 30＋30＋20＋20＋10＝<b>110 元</b>，不是 100 元</li>
+      <li>摸彩券、園遊券印「<b>117年</b>」，活動是 <b>116年</b>，要改</li>
+    </ol>
+  </div>
+
+  <div class="sec">各項工作</div>
+  <div class="grid" id="list"></div>
+
+  <div class="sec">兩家帳篷報價比較</div>
+  <div class="box">
+    <table>
+      <tr><th>項目</th><th>品嘉活動</th><th>群眾帆布</th></tr>
+      <tr><td>接龍帳 900×300（14）</td><td class="n">56,000</td><td class="n">35,000</td></tr>
+      <tr><td>接龍帳 600×300（6）</td><td class="n">18,000</td><td class="n">12,000</td></tr>
+      <tr><td>3 米帳篷（12）</td><td class="n">10,800</td><td class="n">9,600</td></tr>
+      <tr><td>3 米雨溝（10）</td><td class="n">1,000</td><td class="n">1,000</td></tr>
+      <tr><td>帳篷燈 大／小（28／12）</td><td class="n">11,600</td><td class="n">6,800</td></tr>
+      <tr><td>60K 發電機</td><td class="n">14,500</td><td class="n">12,000</td></tr>
+      <tr><td>攤位配線</td><td class="n">含在發電機</td><td class="n">8,000</td></tr>
+      <tr><th>合計</th><th class="n">111,900<br><small>含稅 117,495</small></th><th class="n">84,400</th></tr>
+    </table>
+  </div>
+
+  <div class="sec">摸彩獎品預算（暫定）</div>
+  <div class="box">
+    <table>
+      <tr><th>獎項</th><th>單價</th><th>份數</th><th>小計</th></tr>
+      <tr><td>特別獎</td><td class="n">3,000</td><td class="n">10</td><td class="n">30,000</td></tr>
+      <tr><td>一獎</td><td class="n">1,500</td><td class="n">20</td><td class="n">30,000</td></tr>
+      <tr><td>二獎</td><td class="n">1,000</td><td class="n">20</td><td class="n">20,000</td></tr>
+      <tr><td>三獎</td><td class="n">300</td><td class="n">100</td><td class="n">30,000</td></tr>
+      <tr><td>普獎</td><td class="n">100</td><td class="n">150</td><td class="n">15,000</td></tr>
+      <tr><th>合計</th><th></th><th class="n">300</th><th class="n">125,000</th></tr>
+    </table>
+  </div>
+
+  <footer>資料整理自 12/6 上午 LINE 討論・有新進度會再更新</footer>
+</div>
+
+<script>
+const S = { r:['🔴 等決定','var(--red)'], y:['🟡 進行中','var(--yel)'], g:['🟢 完成','var(--grn)'] };
+const ITEMS = [
+  { s:'r', t:'🎟️ 100 元園遊券', now:'已有設計稿；另有手繪 A 案（50/20/10/10/10）、B 案（30/30/20/10/10），每格 5 公分見方、一條長 25 公分', todo:'請大家盡快選定，才能請廠商估價', who:'錦坤' },
+  { s:'r', t:'🎁 摸彩獎品', now:'目前只有益琳助理提供的環保吸管 58 份；預算暫定 300 份、約 12.5 萬元', todo:'請各年道親推薦獎品', who:'錦坤、各年道親' },
+  { s:'r', t:'🏷️ 券上的主題標題', now:'兩種券都印「寒冬送暖」，海報是「龜山有愛・全真有心」', todo:'要不要配合大會主題？如果要，可能得等公所招標後的設計版本', who:'待討論' },
+  { s:'y', t:'⛺ 帳篷、場地設備', now:'兩家已報價，群眾帆布比品嘉便宜約 27,500 元', todo:'決定用哪一家；預算表也要跟著改', who:'錦坤' },
+  { s:'y', t:'🎫 摸彩券', now:'已有設計稿（上半張摸彩、下半張對獎）', todo:'券上要印什麼？流水號要印，姓名應該不用（待確認）', who:'錦坤' },
+  { s:'y', t:'🖼️ 宣傳海報', now:'已有第 2 版', todo:'兒童遊戲攤位的圖示要再改', who:'貞秀' },
+  { s:'y', t:'💰 經費預算表', now:'全真負責的部分合計 502,895 元', todo:'長桌、攤位發電機還待估；活動保險配合公所招標廠商', who:'全真' },
+  { s:'y', t:'📖 親子讀經班表演', now:'要報名，但老師們的動力不太夠', todo:'請益琳、錦坤助理分享怎麼跟家長溝通、提高參加意願', who:'貞秀' },
+];
+document.getElementById('list').innerHTML = ITEMS.map(it => `
+  <div class="item" style="--sc:${S[it.s][1]}">
+    <div class="top"><h3>${it.t}</h3><span class="light">${S[it.s][0]}</span></div>
+    <div class="row"><span>現在：</span>${it.now}</div>
+    <div class="row"><span>要做：</span><b>${it.todo}</b></div>
+    <div class="who">👤 負責：${it.who}</div>
+  </div>`).join('');
+</script>
+<script src="opinion.js" data-board="嘉年華園遊會 工作進度"></script>
+</body>
+</html>
