@@ -123,6 +123,14 @@ footer p{margin:10px 0 0}
 .money .me{background:#fff4d9;border-color:#ffc21f}.money .me b{color:#c4560f}
 .wait{color:var(--red);font-weight:700}
 td small,th small{color:var(--mute);font-weight:400}
+.gap{background:#fff3f3;border-color:#f4a3a3;box-shadow:0 4px 0 #f4a3a3}
+.gap ol li{margin:8px 0}.gap small{display:block;color:var(--mute);font-size:14px}
+.todo{margin:0;padding:0;list-style:none}.todo li{margin:6px 0;padding-left:1.5em;text-indent:-1.5em}.todo li:before{content:"☐ ";color:#c4560f;font-weight:800}
+.cat h2{font-size:19px}
+.cd{margin:0;padding:0;list-style:none}
+.cd li{display:flex;gap:12px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}.cd li:last-child{border-bottom:none}
+.cd time{flex:none;width:64px;text-align:center;font-weight:800;color:#fff;background:#f27a1e;border-radius:999px;padding:1px 0;font-variant-numeric:tabular-nums}
+.cd li.day time{background:#e53a1f}.cd li.after time{background:#7aa0c4}
 </style>
 </head>
 <body>
@@ -204,6 +212,76 @@ td small,th small{color:var(--mute);font-weight:400}
       <li><b>結束時間</b>：海報寫 9:00–16:00，流程表 14:50 就收尾</li>
       <li><b>摸彩份數</b>：人力配置寫 300 個獎項；經費表下方新規劃是 <b>380 份、約 14.5 萬</b>，但預算列還是 300 份、12.5 萬</li>
     </ol>
+  </div>
+
+  <div class="sec" style="--c:#d9342a"><span>🧭 還沒規劃的事（12/6 檢視）</span></div>
+  <div class="box gap">
+    <h2 class="nk">⚠️ 最危險的 5 件事</h2>
+    <ol>
+      <li><b>雨天／寒流備案</b><small>下雨照常辦嗎？舞台、讀經表演、摸彩要移到哪？</small></li>
+      <li><b>場地平面配置圖</b><small>攤位、帳篷、舞台、兌獎區、廁所、垃圾區、醫護站、服務台的位置；帳篷、配電、志工站位都要照圖</small></li>
+      <li><b>園遊券怎麼發、怎麼收、怎麼結算</b><small>2,000 份除了低收 780 戶、公所 50 份，其餘發給誰？攤位收券後找誰換錢？要編號、蓋章防偽嗎？</small></li>
+      <li><b>人力只算到 34 人</b><small>市集、蔬食攤位、交通接駁、服務台、清潔環保、場佈場復、醫護、攝影都還沒排人</small></li>
+      <li><b>費用分攤還沒定</b><small>不定就不敢下訂帳篷、獎品、印刷，後面全部卡住</small></li>
+    </ol>
+  </div>
+  <div class="grid">
+    <div class="box cat"><h2 class="nk">🗺️ 場地與設施</h2><ul class="todo">
+      <li>到現場場勘：量尺寸、看電源水源、地面能否打樁、帳篷壓重防風</li>
+      <li>市集發電機（待估）：蔬食攤位用電還是瓦斯？用電量多少？</li>
+      <li>帳篷前一天搭還是當天早上搭？前一晚誰看守？</li></ul></div>
+    <div class="box cat"><h2 class="nk">🍱 市集與蔬食攤位</h2><ul class="todo">
+      <li>攤位招募規則：幾攤、誰擺、賣什麼</li>
+      <li>蔬食菜單、份數、食材誰採購</li>
+      <li>食品衛生：留樣、食材來源、手套口罩、滅火器</li>
+      <li>道親攤位要準備多少份數</li></ul></div>
+    <div class="box cat"><h2 class="nk">🎟️ 園遊券・摸彩券</h2><ul class="todo">
+      <li>印製數量、編號、紙張；年底印刷廠忙，最晚 12 月底送印</li>
+      <li>摸彩券怎麼拿（入場送？消費送？）</li>
+      <li>摸彩規則：要本人在場嗎、沒人領是否重抽、事先公告獎品</li>
+      <li>電毯、暖暖包是冬季熱門商品，越晚訂越容易缺貨</li></ul></div>
+    <div class="box cat"><h2 class="nk">🚌 交通</h2><ul class="todo">
+      <li>16 部遊覽車停哪裡、在哪上下車、幾點到幾點走</li>
+      <li>和公所義交協勤人員對好站位</li>
+      <li>行動不便長輩從下車處到會場的路線</li></ul></div>
+    <div class="box cat"><h2 class="nk">🛡️ 安全與保險</h2><ul class="todo">
+      <li>醫護站、AED 位置；走失、失物找誰</li>
+      <li>發電機、爐具旁放滅火器</li>
+      <li>市集保險還沒定；志工要不要另外保險</li>
+      <li>約 1,200 人，問公所要不要送「活動安全維護計畫」</li></ul></div>
+    <div class="box cat"><h2 class="nk">🎤 讀經表演</h2><ul class="todo">
+      <li>彩排時間、上下台動線、催場</li>
+      <li>給音響廠商的音樂與麥克風清單</li>
+      <li>小朋友休息區、保暖，家長接送</li></ul></div>
+    <div class="box cat"><h2 class="nk">📣 宣傳</h2><ul class="todo">
+      <li>海報張貼時間與地點、社群發文時程</li>
+      <li>讀經班家長通知單</li>
+      <li>和公所新聞稿互相配合</li></ul></div>
+    <div class="box cat"><h2 class="nk">💰 經費與核銷</h2><ul class="todo">
+      <li>發票抬頭開公所還是全真；零用金多少</li>
+      <li>摸彩從 12.5 萬變 14.5 萬，超支 2 萬要有人同意</li></ul></div>
+    <div class="box cat"><h2 class="nk">📋 當天執行</h2><ul class="todo">
+      <li>執行手冊：照時間排的流程表，寫各組負責人電話</li>
+      <li>無線電或 LINE 群組怎麼分組聯絡</li></ul></div>
+    <div class="box cat"><h2 class="nk">🧹 活動結束後</h2><ul class="todo">
+      <li>場地復原、垃圾清運</li>
+      <li>園遊券回收結算</li>
+      <li>感謝狀與感謝貼文、成果照片（公所核銷用）、檢討會</li></ul></div>
+  </div>
+
+  <div class="sec" style="--c:#f27a1e"><span>📅 建議倒數時程</span></div>
+  <div class="box">
+    <ul class="cd">
+      <li><time>12/13</time><span>定好費用分攤、帳篷廠商；到現場場勘、畫出平面圖</span></li>
+      <li><time>12/20</time><span>報名截止；所有組別人力排滿；雨天備案定案</span></li>
+      <li><time>12/27</time><span>園遊券、摸彩券送印；獎品下訂；摸彩規則定案</span></li>
+      <li><time>1/3</time><span>交通接駁表、執行手冊初稿；宣傳開跑</span></li>
+      <li><time>1/10</time><span>志工行前說明會、讀經表演彩排、獎品到貨清點</span></li>
+      <li><time>1/16</time><span>場地布置、帳篷電力測試、最後一次對流程</span></li>
+      <li class="day"><time>1/17</time><span><b>活動當天</b> 🎪</span></li>
+      <li class="after"><time>1/24</time><span>結算、核銷、檢討會</span></li>
+    </ul>
+    <p class="note">建議下次開會先定：費用分攤、平面圖、雨天備案、園遊券結算方式，後面的事才推得動。</p>
   </div>
 
   <div class="sec" style="--c:#f27a1e"><span>🎪 各項工作</span></div>
