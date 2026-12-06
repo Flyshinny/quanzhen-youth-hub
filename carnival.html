@@ -6,77 +6,174 @@
 <meta name="robots" content="noindex">
 <title>嘉年華園遊會｜工作進度</title>
 <style>
-:root{--bg:#f6f1e7;--card:#fff;--ink:#2b2622;--mute:#7a6f63;--line:#e6dccb;--red:#c0392b;--yel:#d89b0c;--grn:#3d8a5a;--org:#e0742a}
+@font-face{font-family:NK;src:url("fonts/naikai-carnival.woff2") format("woff2");font-display:swap}
+:root{--ink:#4a2f22;--mute:#8a6e5c;--line:#f0dcc2;--red:#e0533d;--yel:#eea21b;--grn:#36a14a;--org:#f27a1e;--sky:#2fa8e0;--pink:#ef7ab0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.6}
-header{background:linear-gradient(135deg,#2e8b3e,#5bb04a 55%,#f0a93a);color:#fff;padding:24px 16px 20px;text-align:center}
-header h1{margin:0;font-size:clamp(22px,7vw,30px);letter-spacing:2px;line-height:1.35}
-header .ln{display:inline-block;white-space:nowrap}
-header p{margin:8px 0 0;font-size:clamp(14px,4vw,16px);opacity:.95}
-.back{display:inline-block;margin-top:10px;color:#fff;font-size:15px;text-decoration:none;border:1px solid #ffffffaa;border-radius:999px;padding:3px 12px}
-.wrap{max-width:860px;margin:0 auto;padding:16px 14px 90px}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.sum div{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 4px;font-size:14px;color:var(--mute)}
-.sum b{display:block;font-size:26px;line-height:1.2}
-.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
-.box h2{margin:0 0 8px;font-size:19px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.6;
+  background:#fff8ec;
+  background-image:radial-gradient(#ffd27a55 2px,transparent 2.5px),radial-gradient(#9fd8f455 2px,transparent 2.5px);
+  background-size:46px 46px,46px 46px;background-position:0 0,23px 23px}
+.nk{font-family:NK,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+
+/* ===== 頁首：天空、彩旗、草地、帳篷、吉祥物 ===== */
+header{position:relative;overflow:hidden;text-align:center;padding:46px 16px 0;
+  background:linear-gradient(#78ccf2 0%,#bfe8fb 55%,#e6f7ff 100%)}
+.bunting{position:absolute;left:0;top:0;width:100%;height:38px}
+.cloud{position:absolute;fill:#fff;opacity:.9}
+.wheel{position:absolute;right:-30px;top:40px;width:180px;opacity:.35}
+header h1{position:relative;z-index:2;margin:0;font-weight:400;font-size:clamp(30px,9vw,46px);line-height:1.12;letter-spacing:2px;
+  -webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:0 3px 0 #0000001c}
+header h1 .r{color:#e53a1f}header h1 .g{color:#25993a}
+.badges{position:relative;z-index:2;display:flex;justify-content:center;gap:5px;margin:10px 0 6px;flex-wrap:wrap}
+.badges b{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fff;
+  border:3px solid #2e9a3a;box-shadow:0 0 0 3px #fff,0 4px 0 2px #1e7a2c40;font-family:NK,sans-serif;font-weight:400;font-size:22px;color:#1f8a32}
+.badges i{width:6px}
+.when{position:relative;z-index:2;display:inline-block;margin:8px 0 0;background:linear-gradient(#ff9a3c,#f2711c);color:#fff;border:3px solid #fff;
+  border-radius:999px;padding:4px 16px;font-size:clamp(14px,4vw,17px);box-shadow:0 3px 0 #c4560f;font-weight:700;max-width:94%}
+.when span{display:inline-block;white-space:nowrap}
+.back{position:relative;z-index:2;display:inline-block;margin:10px 0 0;color:#2c6a8a;font-size:15px;text-decoration:none;background:#ffffffcc;
+  border-radius:999px;padding:3px 14px;font-weight:700}
+.field{position:relative;height:110px;margin-top:6px}
+.hill{position:absolute;left:0;bottom:0;width:100%;height:80px}
+.tents{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(330px,66vw);z-index:2}
+.m-left,.m-right{position:absolute;bottom:8px;z-index:3;height:96px;animation:bob 3s ease-in-out infinite}
+.m-left{left:max(4px,calc(50% - 300px))}
+.m-right{right:max(4px,calc(50% - 300px));animation-delay:-1.5s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(max-width:600px){.m-left,.m-right{height:66px;bottom:6px}.tents{width:54vw}.urgent,.ok{padding-right:16px;padding-bottom:58px}.peek{height:58px}}
+@media (prefers-reduced-motion:reduce){.m-left,.m-right{animation:none}}
+
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 110px}
+
+/* ===== 燈號統計（帳篷頂造型） ===== */
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.sum div{position:relative;background:#fff;border:2px solid var(--line);border-radius:14px;text-align:center;padding:22px 4px 10px;font-size:14px;color:var(--mute);overflow:hidden}
+.sum div:before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,var(--c) 0 12px,#fff 12px 24px);border-bottom:2px solid #6b4a3a33}
+.sum b{display:block;font-size:30px;line-height:1.15;color:var(--c);font-weight:800}
+
+/* ===== 卡片 ===== */
+.box{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 4px 0 #f0dcc2}
+.box h2{margin:0 0 8px;font-size:21px;font-weight:400}
 .box ol{margin:0;padding-left:22px}
-.box li{margin:4px 0}
-.ok{background:#eaf7ec;border-color:#9fd3a8}
-.sec{margin:22px 0 10px;font-size:15px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:8px}
-.sec:after{content:"";flex:1;height:1px;background:var(--line)}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.box li{margin:5px 0}
+.urgent{background:#fffdf5;border-color:#ffd27a;box-shadow:0 4px 0 #ffd27a;padding-right:96px}
+.ok{background:#f1fbef;border-color:#a9dca0;box-shadow:0 4px 0 #a9dca0;padding-right:96px}
+.peek{position:absolute;right:10px;bottom:8px;height:82px}
+
+/* ===== 區塊標題（彩色布條） ===== */
+.sec{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.sec span{font-family:NK,sans-serif;font-size:20px;color:#fff;background:var(--c,#f27a1e);padding:4px 18px 4px 14px;border-radius:12px 999px 999px 12px;
+  box-shadow:0 3px 0 #00000022;-webkit-text-stroke:0}
+.sec:after{content:"";flex:1;height:0;border-top:3px dotted var(--line)}
+
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
-.item{background:#fff;border:1px solid var(--line);border-left:7px solid var(--sc);border-radius:14px;padding:14px 16px}
+.item{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:30px 16px 14px;overflow:hidden;box-shadow:0 4px 0 #f0dcc2}
+.item:before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--sc) 0 16px,#fff 16px 32px)}
+.item:after{content:"";position:absolute;left:0;right:0;top:14px;height:8px;
+  background:radial-gradient(circle at 8px 0,var(--sc) 7.5px,transparent 8px) 0 0/32px 8px repeat-x}
 .item .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.item h3{margin:0;font-size:19px}
-.light{font-size:14px;font-weight:700;color:var(--sc);white-space:nowrap}
-.item .row{margin-top:6px;font-size:16px}
+.item h3{margin:0;font-size:20px;font-weight:400}
+.light{font-size:14px;font-weight:700;color:#fff;background:var(--sc);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.item .row{margin-top:7px;font-size:16px}
 .item .row span{color:var(--mute);font-size:14px;margin-right:4px}
-.item .who{margin-top:8px;font-size:14px;color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
-td.n{text-align:right;white-space:nowrap}
-footer{text-align:center;color:var(--mute);font-size:14px;margin-top:24px}
+.item .who{margin-top:10px;font-size:14px;color:var(--mute);background:#fff8ec;border-radius:10px;padding:3px 10px;display:inline-block}
+
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+th,td{border-bottom:1px dashed var(--line);padding:7px 6px;text-align:left}
+tr:first-child th{background:#fff1dc;color:#8a4a14}
+tr:first-child th:first-child{border-radius:10px 0 0 10px}tr:first-child th:last-child{border-radius:0 10px 10px 0}
+tr:last-child th{border-bottom:none;color:#c4560f}
+td.n,th.n{text-align:right;white-space:nowrap}
+
+/* ===== 頁尾：五隻吉祥物站在草地上 ===== */
+footer{margin-top:34px;text-align:center;color:var(--mute);font-size:14px}
+.friends{display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,2vw,14px);
+  background:linear-gradient(transparent 70%,#9fd35f 70%);border-radius:0 0 18px 18px;padding:0 6px 4px}
+.friends img{height:clamp(52px,14vw,78px)}
+.friends img:nth-child(odd){animation:bob 3.4s ease-in-out infinite}
+.friends img:nth-child(even){animation:bob 3.4s ease-in-out -1.7s infinite}
+footer p{margin:10px 0 0}
 </style>
 </head>
 <body>
 <header>
-  <h1><span class="ln">龜山有愛・全真有心</span><br><span class="ln">嘉年華園遊會 工作進度</span></h1>
-  <p><span class="ln">116年1月17日（日）9:00–16:00</span>　<span class="ln">龜山區公所</span></p>
+  <svg class="bunting" viewBox="0 0 1000 38" preserveAspectRatio="none">
+    <path d="M0 6 Q250 26 500 12 T1000 8" fill="none" stroke="#7a5a44" stroke-width="2"/>
+    <g stroke="#fff" stroke-width="1.5">
+      <polygon points="10,8 40,11 25,34" fill="#e53a1f"/><polygon points="70,13 100,15 85,37" fill="#ffc21f"/>
+      <polygon points="130,16 160,17 145,38" fill="#2fa8e0"/><polygon points="190,18 220,18 205,38" fill="#ef7ab0"/>
+      <polygon points="250,18 280,18 265,38" fill="#36b04a"/><polygon points="310,17 340,16 325,37" fill="#f28a1e"/>
+      <polygon points="370,15 400,14 385,35" fill="#e53a1f"/><polygon points="430,13 460,12 445,33" fill="#ffc21f"/>
+      <polygon points="490,12 520,11 505,32" fill="#2fa8e0"/><polygon points="550,10 580,9 565,30" fill="#ef7ab0"/>
+      <polygon points="610,9 640,8 625,29" fill="#36b04a"/><polygon points="670,8 700,8 685,29" fill="#f28a1e"/>
+      <polygon points="730,8 760,8 745,29" fill="#e53a1f"/><polygon points="790,8 820,8 805,29" fill="#ffc21f"/>
+      <polygon points="850,8 880,8 865,29" fill="#2fa8e0"/><polygon points="910,8 940,8 925,29" fill="#ef7ab0"/>
+      <polygon points="970,8 1000,8 985,29" fill="#36b04a"/>
+    </g>
+  </svg>
+  <svg class="cloud" style="left:4%;top:70px;width:110px" viewBox="0 0 110 40"><path d="M10 38h90c8 0 10-12 0-14 2-12-14-16-20-8-4-14-26-14-30 0-10-6-22 0-20 10-12-2-14 12-20 12z"/></svg>
+  <svg class="cloud" style="right:16%;top:120px;width:80px" viewBox="0 0 110 40"><path d="M10 38h90c8 0 10-12 0-14 2-12-14-16-20-8-4-14-26-14-30 0-10-6-22 0-20 10-12-2-14 12-20 12z"/></svg>
+  <svg class="wheel" viewBox="0 0 220 220"><g fill="none" stroke="#fff" stroke-width="6"><circle cx="110" cy="90" r="70"/><path d="M110 20v140M40 90h140M60 40l100 100M160 40L60 140M110 90l-30 120M110 90l30 120"/></g></svg>
+
+  <h1 class="nk">龜山<span class="r">有愛</span><br>全真<span class="g">有心</span></h1>
+  <div class="badges"><b>嘉</b><b>年</b><b>華</b><i></i><b>進</b><b>度</b></div>
+  <div class="when"><span>116年1月17日（日）9:00–16:00</span> <span>📍 龜山區公所</span></div><br>
   <a class="back" href="./">‹ 回資訊總入口</a>
+
+  <div class="field">
+    <svg class="hill" viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M0 30 Q250 0 500 22 T1000 18 V80 H0Z" fill="#8fcb52"/><path d="M0 50 Q300 26 600 44 T1000 40 V80 H0Z" fill="#6fb83c"/></svg>
+    <svg class="tents" viewBox="0 0 300 74">
+      <defs>
+        <pattern id="so" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f27a1e"/><rect x="10" width="10" height="10" fill="#fff"/></pattern>
+        <pattern id="sy" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#ffc21f"/><rect x="10" width="10" height="10" fill="#fff"/></pattern>
+        <pattern id="sg" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#2fa84a"/><rect x="10" width="10" height="10" fill="#fff"/></pattern>
+      </defs>
+      <g stroke="#6b4a3a" stroke-width="2.5">
+        <path d="M5 40L50 6l45 34z" fill="url(#so)"/><rect x="11" y="40" width="78" height="32" fill="#fff4d6"/>
+        <path d="M105 40L150 3l45 37z" fill="url(#sy)"/><rect x="111" y="40" width="78" height="32" fill="#fff4d6"/>
+        <path d="M205 40L250 6l45 34z" fill="url(#sg)"/><rect x="211" y="40" width="78" height="32" fill="#fff4d6"/>
+      </g>
+      <g font-family="NK,sans-serif" font-size="20" fill="#4a2a1a" text-anchor="middle"><text x="50" y="63">蔬食</text><text x="150" y="63">遊戲</text><text x="250" y="63">摸彩</text></g>
+    </svg>
+    <img class="m-left" src="img/cv_shu.webp" alt="">
+    <img class="m-right" src="img/cv_rui.webp" alt="">
+  </div>
 </header>
+
 <div class="wrap">
   <div class="sum">
-    <div><b style="color:var(--red)">3</b>🔴 等決定</div>
-    <div><b style="color:var(--yel)">5</b>🟡 進行中</div>
-    <div><b style="color:var(--grn)">0</b>🟢 已完成</div>
+    <div style="--c:var(--red)"><b>3</b>🔴 等決定</div>
+    <div style="--c:var(--yel)"><b>5</b>🟡 進行中</div>
+    <div style="--c:var(--grn)"><b>0</b>🟢 已完成</div>
   </div>
 
-  <div class="box">
-    <h2>⏰ 最急的 3 件事</h2>
+  <div class="box urgent">
+    <h2 class="nk">⏰ 最急的 3 件事</h2>
     <ol>
       <li><b>園遊券</b>請廠商估價（面額已確定）</li>
       <li>決定<b>帳篷</b>用哪一家（便宜的那家可省約 2.75 萬）</li>
       <li>繼續招募<b>摸彩獎品</b>（現在 58 份，目標 300 份）</li>
     </ol>
+    <img class="peek" src="img/cv_zhong.webp" alt="">
   </div>
 
   <div class="box ok">
-    <h2>✅ 已確認（12/6）</h2>
+    <h2 class="nk">✅ 已確認（12/6）</h2>
     <ol>
       <li>園遊券面額 <b>30・30・20・10・10，合計 100 元</b></li>
       <li>活動年度是 <b>116 年</b></li>
     </ol>
+    <img class="peek" src="img/cv_zhen.webp" alt="">
   </div>
 
-  <div class="sec">各項工作</div>
+  <div class="sec" style="--c:#f27a1e"><span>🎪 各項工作</span></div>
   <div class="grid" id="list"></div>
 
-  <div class="sec">兩家帳篷報價比較</div>
+  <div class="sec" style="--c:#2fa8e0"><span>⛺ 兩家帳篷報價比較</span></div>
   <div class="box">
     <table>
-      <tr><th>項目</th><th>品嘉活動</th><th>群眾帆布</th></tr>
+      <tr><th>項目</th><th class="n">品嘉活動</th><th class="n">群眾帆布</th></tr>
       <tr><td>接龍帳 900×300（14）</td><td class="n">56,000</td><td class="n">35,000</td></tr>
       <tr><td>接龍帳 600×300（6）</td><td class="n">18,000</td><td class="n">12,000</td></tr>
       <tr><td>3 米帳篷（12）</td><td class="n">10,800</td><td class="n">9,600</td></tr>
@@ -88,10 +185,10 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:24px}
     </table>
   </div>
 
-  <div class="sec">摸彩獎品預算（暫定）</div>
+  <div class="sec" style="--c:#ef7ab0"><span>🎁 摸彩獎品預算（暫定）</span></div>
   <div class="box">
     <table>
-      <tr><th>獎項</th><th>單價</th><th>份數</th><th>小計</th></tr>
+      <tr><th>獎項</th><th class="n">單價</th><th class="n">份數</th><th class="n">小計</th></tr>
       <tr><td>特別獎</td><td class="n">3,000</td><td class="n">10</td><td class="n">30,000</td></tr>
       <tr><td>一獎</td><td class="n">1,500</td><td class="n">20</td><td class="n">30,000</td></tr>
       <tr><td>二獎</td><td class="n">1,000</td><td class="n">20</td><td class="n">20,000</td></tr>
@@ -101,11 +198,16 @@ footer{text-align:center;color:var(--mute);font-size:14px;margin-top:24px}
     </table>
   </div>
 
-  <footer>資料整理自 12/6 上午 LINE 討論・有新進度會再更新</footer>
+  <footer>
+    <div class="friends">
+      <img src="img/cv_quan.webp" alt=""><img src="img/cv_zhong.webp" alt=""><img src="img/cv_zhen.webp" alt=""><img src="img/cv_rui2.webp" alt=""><img src="img/cv_shu2.webp" alt="">
+    </div>
+    <p>資料整理自 12/6 上午 LINE 討論・有新進度會再更新<br>一起把園遊會辦得熱鬧又溫馨 🎈</p>
+  </footer>
 </div>
 
 <script>
-const S = { r:['🔴 等決定','var(--red)'], y:['🟡 進行中','var(--yel)'], g:['🟢 完成','var(--grn)'] };
+const S = { r:['等決定','var(--red)'], y:['進行中','var(--yel)'], g:['完成','var(--grn)'] };
 const ITEMS = [
   { s:'y', t:'🎟️ 100 元園遊券', now:'已確定面額 30・30・20・10・10（合計 100 元），每格 5 公分見方、一條長 25 公分', todo:'請廠商估價', who:'錦坤' },
   { s:'r', t:'🎁 摸彩獎品', now:'目前只有益琳助理提供的環保吸管 58 份；預算暫定 300 份、約 12.5 萬元', todo:'請各年道親推薦獎品', who:'錦坤、各年道親' },
@@ -118,7 +220,7 @@ const ITEMS = [
 ];
 document.getElementById('list').innerHTML = ITEMS.map(it => `
   <div class="item" style="--sc:${S[it.s][1]}">
-    <div class="top"><h3>${it.t}</h3><span class="light">${S[it.s][0]}</span></div>
+    <div class="top"><h3 class="nk">${it.t}</h3><span class="light">${S[it.s][0]}</span></div>
     <div class="row"><span>現在：</span>${it.now}</div>
     <div class="row"><span>要做：</span><b>${it.todo}</b></div>
     <div class="who">👤 負責：${it.who}</div>
