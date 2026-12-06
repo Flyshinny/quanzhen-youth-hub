@@ -290,7 +290,7 @@ function opStartPick(board) {
   const mount = () => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'opfab';
-    b.innerHTML = '✍️ 表示意見<small>點傳師・助理</small>';
+    b.innerHTML = '✍️ 點傳師 幹部意見管理';
     b.onclick = () => opStartPick(board);
     document.body.appendChild(b);
     document.body.style.paddingBottom = '90px';   // 頁面最下面的內容不會被按鈕蓋住
