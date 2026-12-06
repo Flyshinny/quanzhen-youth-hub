@@ -94,6 +94,33 @@ footer{margin-top:34px;text-align:center;color:var(--mute);font-size:14px}
 .friends img:nth-child(odd){animation:bob 3.4s ease-in-out infinite}
 .friends img:nth-child(even){animation:bob 3.4s ease-in-out -1.7s infinite}
 footer p{margin:10px 0 0}
+.warn{background:#fff6f0;border-color:#f5b48a;box-shadow:0 4px 0 #f5b48a}
+.note{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
+.legend span{border-radius:999px;padding:1px 10px;font-weight:700}
+.t-g{background:#e8eef6;color:#3d5f80}.t-q{background:#e5f5df;color:#2c7a22}.t-l{background:#fde3ee;color:#c23a75}
+.tl{position:relative;padding-left:4px}
+.tl:before{content:"";position:absolute;left:58px;top:6px;bottom:6px;border-left:3px dotted var(--line)}
+.tr{position:relative;display:flex;gap:16px;align-items:flex-start;padding:5px 0}
+.tr time{flex:none;width:50px;font-weight:800;color:#8a4a14;font-variant-numeric:tabular-nums}
+.tr span{flex:1;border-radius:10px;padding:3px 10px;font-size:16px}
+.tr:before{content:"";position:absolute;left:52px;top:12px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #c9b8a6}
+.tr.t-g span{background:#f1f5fa}.tr.t-q span{background:#eef9ea}.tr.t-l span{background:#fde3ee;font-weight:700;color:#b0306a}
+.tr.t-l:before{border-color:#ef7ab0;background:#ffd6e6}.tr.t-q:before{border-color:#36a14a}
+.total{text-align:center;background:linear-gradient(#ff6a4a,#d9342a);color:#fff;border-radius:18px;padding:12px;margin-bottom:16px;font-size:18px;box-shadow:0 4px 0 #a82520}
+.total b.nk{font-size:30px;margin-right:6px;font-weight:400}.total small{display:block;font-size:14px;opacity:.95}
+.team{border-top:8px solid var(--c)}.team h2{color:var(--c)}
+.team td.n{font-weight:800;color:var(--c);font-size:17px}
+.chk,.ask{margin:0;padding:0;list-style:none}
+.chk li:before{content:"✅ "}.ask li:before{content:"❓ "}
+.chk li,.ask li{margin:6px 0}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.money div{background:#fff;border:2px solid var(--line);border-radius:14px;text-align:center;padding:10px 4px}
+.money small{display:block;color:var(--mute);font-size:14px}
+.money b{font-size:clamp(17px,5vw,24px);color:#8a4a14}
+.money .me{background:#fff4d9;border-color:#ffc21f}.money .me b{color:#c4560f}
+.wait{color:var(--red);font-weight:700}
+td small,th small{color:var(--mute);font-weight:400}
 </style>
 </head>
 <body>
@@ -144,16 +171,16 @@ footer p{margin:10px 0 0}
 <div class="wrap">
   <div class="sum">
     <div style="--c:var(--red)"><b>3</b>🔴 等決定</div>
-    <div style="--c:var(--yel)"><b>5</b>🟡 進行中</div>
+    <div style="--c:var(--yel)"><b>8</b>🟡 進行中</div>
     <div style="--c:var(--grn)"><b>0</b>🟢 已完成</div>
   </div>
 
   <div class="box urgent">
     <h2 class="nk">⏰ 最急的 3 件事</h2>
     <ol>
-      <li><b>園遊券</b>請廠商估價（面額已確定）</li>
+      <li><b>報名作業</b>到 <b>12/20</b> 截止（姓名＋聯絡窗口，免費）</li>
       <li>決定<b>帳篷</b>用哪一家（便宜的那家可省約 2.75 萬）</li>
-      <li>繼續招募<b>摸彩獎品</b>（現在 58 份，目標 300 份）</li>
+      <li>確定<b>摸彩獎品份數</b>（300 份還是 380 份），繼續招募獎品</li>
     </ol>
     <img class="peek" src="img/cv_zhong.webp" alt="">
   </div>
@@ -167,8 +194,103 @@ footer p{margin:10px 0 0}
     <img class="peek" src="img/cv_zhen.webp" alt="">
   </div>
 
+  <div class="box warn">
+    <h2 class="nk">🔍 資料對不上的地方（請確認）</h2>
+    <ol>
+      <li><b>結束時間</b>：海報寫 9:00–16:00，流程表 14:50 就收尾</li>
+      <li><b>摸彩份數</b>：人力配置寫 300 個獎項；經費表下方新規劃是 <b>380 份、約 14.5 萬</b>，但預算列還是 300 份、12.5 萬</li>
+      <li><b>活動名稱</b>：流程表叫「春節寒冬送暖」，海報是「龜山有愛・全真有心」</li>
+    </ol>
+  </div>
+
   <div class="sec" style="--c:#f27a1e"><span>🎪 各項工作</span></div>
   <div class="grid" id="list"></div>
+
+  <div class="sec" style="--c:#7651a3"><span>🕘 當天活動流程（10/30 草案 v2）</span></div>
+  <div class="box">
+    <div class="legend"><span class="t-g">公所</span><span class="t-q">全真道院</span><span class="t-l">🎁 摸彩</span></div>
+    <div class="tl" id="tl"></div>
+    <p class="note">天幕廣場：舞台節目　市集攤位：物資攤位（公所）、蔬食攤位與其他市集（全真）<br>蔬食攤位 11:00 開放；物資攤位 13:10 起場復。</p>
+  </div>
+
+  <div class="sec" style="--c:#e53a1f"><span>🙋 人力配置建議（共 34 人）</span></div>
+  <div class="total"><b class="nk">34 人</b> ＝ 舞台表演組 <b>14</b> ＋ 摸彩組 <b>20</b><small>參與人數約 1,200 人・摸彩獎項 300 個</small></div>
+  <div class="grid">
+    <div class="box team" style="--c:#2a5db0">
+      <h2 class="nk">🎤 舞台表演組 14 人</h2>
+      <p class="note" style="margin-top:0">不含實際演出人員</p>
+      <table>
+        <tr><td>舞台總召</td><td class="n">1</td></tr>
+        <tr><td>主持人</td><td class="n">2</td></tr>
+        <tr><td>音響／燈光協調（廠商負責，現場確認）</td><td class="n">1</td></tr>
+        <tr><td>節目流程控制</td><td class="n">2</td></tr>
+        <tr><td>表演人員報到及催場</td><td class="n">2</td></tr>
+        <tr><td>舞台道具及場地協助</td><td class="n">4</td></tr>
+        <tr><td>機動支援</td><td class="n">2</td></tr>
+      </table>
+    </div>
+    <div class="box team" style="--c:#2e8b3e">
+      <h2 class="nk">🎁 摸彩組 20 人</h2>
+      <p class="note" style="margin-top:0">流程表排了 6 次摸彩</p>
+      <table>
+        <tr><td>組長</td><td class="n">1</td></tr>
+        <tr><td>摸彩作業（抽獎、唱號）</td><td class="n">2</td></tr>
+        <tr><td>中獎紀錄（登記核對）</td><td class="n">2</td></tr>
+        <tr><td>獎品管理（分類清點）</td><td class="n">4</td></tr>
+        <tr><td>獎品傳遞（搬運支援）</td><td class="n">2</td></tr>
+        <tr><td>兌獎核發（核對發放）</td><td class="n">4</td></tr>
+        <tr><td>動線引導（排隊維持）</td><td class="n">3</td></tr>
+        <tr><td>機動支援（處理狀況）</td><td class="n">2</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="box">
+    <h2 class="nk">💡 摸彩方式建議</h2>
+    <ul class="chk">
+      <li>一般獎項：分批次抽，公布中獎號碼</li>
+      <li>重要獎項：由主持人公開抽出</li>
+      <li>設兩個兌獎櫃檯（各 2 人）</li>
+      <li>分段摸彩，穿插在表演節目之間</li>
+      <li>舞台和領獎區分開，避免人潮集中</li>
+    </ul>
+    <p class="note">以上只算舞台和摸彩兩組，不含其他攤位、交通、服務台及安全維護人員。</p>
+  </div>
+
+  <div class="sec" style="--c:#c8962e"><span>💰 經費總覽（11/18 修 v4）</span></div>
+  <div class="money">
+    <div><small>公所</small><b>400,900</b></div>
+    <div class="me"><small>全真</small><b>502,895</b></div>
+    <div><small>合計</small><b>903,795</b></div>
+  </div>
+  <div class="box">
+    <h2 class="nk">全真負責的 9 項</h2>
+    <table>
+      <tr><th>項目</th><th class="n">金額</th></tr>
+      <tr><td>100 元點券 2,000 份<br><small>公所 50 份・低收 780 戶</small></td><td class="n">200,000</td></tr>
+      <tr><td>抽獎券及禮品（300 份）</td><td class="n">125,000</td></tr>
+      <tr><td>帳篷</td><td class="n">117,495</td></tr>
+      <tr><td>一般流動廁所 8 座<br><small>公車等候區／連續帳篷</small></td><td class="n">28,000</td></tr>
+      <tr><td>長桌（攤位用）36 張</td><td class="n">14,400<br><small class="wait">待估</small></td></tr>
+      <tr><td>流動廁所駐點清潔</td><td class="n">10,000</td></tr>
+      <tr><td>無障礙流動廁所 2 座</td><td class="n">8,000</td></tr>
+      <tr><td>活動保險（市集）<br><small>配合公所招標廠商</small></td><td class="n">—</td></tr>
+      <tr><td>市集攤位發電機</td><td class="n">—<br><small class="wait">待估</small></td></tr>
+      <tr><th>合計</th><th class="n">502,895</th></tr>
+    </table>
+  </div>
+
+  <div class="sec" style="--c:#ef7ab0"><span>🎁 摸彩獎品規劃（新版 380 份）</span></div>
+  <div class="box">
+    <table>
+      <tr><th>獎項</th><th>獎品</th><th class="n">份數</th><th class="n">小計</th></tr>
+      <tr><td>特別獎</td><td>大同電鍋（3,000 元）</td><td class="n">10</td><td class="n">30,000</td></tr>
+      <tr><td>一獎</td><td>電毯（1,000 元）</td><td class="n">30</td><td class="n">30,000</td></tr>
+      <tr><td>二獎</td><td>舒特膚潤膚乳（500 元）</td><td class="n">40</td><td class="n">20,000</td></tr>
+      <tr><td>三獎</td><td>全聯禮券（300 元）</td><td class="n">100</td><td class="n">30,000</td></tr>
+      <tr><td>普獎</td><td>環保吸管 58 份、暖暖包（100 元）</td><td class="n">200</td><td class="n">20,000</td></tr>
+      <tr><th>合計</th><th></th><th class="n">380</th><th class="n">約 145,000</th></tr>
+    </table>
+  </div>
 
   <div class="sec" style="--c:#2fa8e0"><span>⛺ 兩家帳篷報價比較</span></div>
   <div class="box">
@@ -185,38 +307,59 @@ footer p{margin:10px 0 0}
     </table>
   </div>
 
-  <div class="sec" style="--c:#ef7ab0"><span>🎁 摸彩獎品預算（暫定）</span></div>
+  <div class="sec" style="--c:#36a14a"><span>💬 待討論的問題</span></div>
   <div class="box">
-    <table>
-      <tr><th>獎項</th><th class="n">單價</th><th class="n">份數</th><th class="n">小計</th></tr>
-      <tr><td>特別獎</td><td class="n">3,000</td><td class="n">10</td><td class="n">30,000</td></tr>
-      <tr><td>一獎</td><td class="n">1,500</td><td class="n">20</td><td class="n">30,000</td></tr>
-      <tr><td>二獎</td><td class="n">1,000</td><td class="n">20</td><td class="n">20,000</td></tr>
-      <tr><td>三獎</td><td class="n">300</td><td class="n">100</td><td class="n">30,000</td></tr>
-      <tr><td>普獎</td><td class="n">100</td><td class="n">150</td><td class="n">15,000</td></tr>
-      <tr><th>合計</th><th></th><th class="n">300</th><th class="n">125,000</th></tr>
-    </table>
+    <ul class="ask">
+      <li>費用怎麼分攤？全真道院要分攤多少？</li>
+      <li>道親攤位要準備多少份數？</li>
+      <li>遊覽車 8＋8 部＝16 部</li>
+      <li>小夜市攤位約 12 萬（保底）</li>
+      <li>要設垃圾分類區</li>
+    </ul>
   </div>
 
   <footer>
     <div class="friends">
       <img src="img/cv_quan.webp" alt=""><img src="img/cv_zhong.webp" alt=""><img src="img/cv_zhen.webp" alt=""><img src="img/cv_rui2.webp" alt=""><img src="img/cv_shu2.webp" alt="">
     </div>
-    <p>資料整理自 12/6 上午 LINE 討論・有新進度會再更新<br>一起把園遊會辦得熱鬧又溫馨 🎈</p>
+    <p>資料來源：12/6 LINE 討論、活動流程表（10/30 草案 v2）、經費概算（11/18 修 v4）、人力配置建議・有新進度會再更新<br>一起把園遊會辦得熱鬧又溫馨 🎈</p>
   </footer>
 </div>
 
 <script>
 const S = { r:['等決定','var(--red)'], y:['進行中','var(--yel)'], g:['完成','var(--grn)'] };
 const ITEMS = [
-  { s:'y', t:'🎟️ 100 元園遊券', now:'已確定面額 30・30・20・10・10（合計 100 元），每格 5 公分見方、一條長 25 公分', todo:'請廠商估價', who:'錦坤' },
-  { s:'r', t:'🎁 摸彩獎品', now:'目前只有益琳助理提供的環保吸管 58 份；預算暫定 300 份、約 12.5 萬元', todo:'請各年道親推薦獎品', who:'錦坤、各年道親' },
-  { s:'r', t:'🏷️ 券上的主題標題', now:'兩種券都印「寒冬送暖」，海報是「龜山有愛・全真有心」', todo:'要不要配合大會主題？如果要，可能得等公所招標後的設計版本', who:'待討論' },
+  { s:'r', t:'🎁 摸彩獎品', now:'新規劃 380 份、約 14.5 萬（電鍋、電毯、潤膚乳、全聯禮券、暖暖包）；目前有益琳助理提供的環保吸管 58 份', todo:'確定 300 還是 380 份；請各年道親推薦獎品', who:'錦坤、各年道親' },
+  { s:'r', t:'💵 費用分攤', now:'經費合計 903,795 元：公所 400,900、全真 502,895', todo:'費用怎麼分攤？全真道院要分攤多少？', who:'待討論' },
+  { s:'r', t:'🏷️ 券上的主題標題', now:'流程表叫「春節寒冬送暖」，海報是「龜山有愛・全真有心」；新版券已改用海報主題並印 116 年', todo:'要不要配合大會主題？', who:'待討論' },
+  { s:'y', t:'📝 報名作業', now:'即日起到 12/20，填姓名＋聯絡窗口，免費', todo:'12/20 前完成報名', who:'各單位' },
+  { s:'y', t:'🙋 人力配置', now:'建議 34 人：舞台表演組 14 人、摸彩組 20 人（不含攤位、交通、服務台、安全維護）', todo:'各工作排定負責的人', who:'待分配' },
+  { s:'y', t:'🎟️ 100 元園遊券', now:'已確定面額 30・30・20・10・10（合計 100 元），每格 5 公分見方、一條長 25 公分；新設計稿已完成', todo:'請廠商估價', who:'錦坤' },
   { s:'y', t:'⛺ 帳篷、場地設備', now:'兩家已報價，群眾帆布比品嘉便宜約 27,500 元', todo:'決定用哪一家；預算表也要跟著改', who:'錦坤' },
-  { s:'y', t:'🎫 摸彩券', now:'已有設計稿（上半張摸彩、下半張對獎）', todo:'券上要印什麼？流水號要印，姓名應該不用（待確認）', who:'錦坤' },
-  { s:'y', t:'🖼️ 宣傳海報', now:'已有第 2 版', todo:'兒童遊戲攤位的圖示要再改', who:'貞秀' },
-  { s:'y', t:'💰 經費預算表', now:'全真負責的部分合計 502,895 元', todo:'長桌、攤位發電機還待估；活動保險配合公所招標廠商', who:'全真' },
-  { s:'y', t:'📖 親子讀經班表演', now:'要報名，但老師們的動力不太夠', todo:'請益琳、錦坤助理分享怎麼跟家長溝通、提高參加意願', who:'貞秀' },
+  { s:'y', t:'🎫 摸彩券', now:'新設計稿已完成：左右聯 18×7 公分，摸彩聯填姓名、電話、電子信箱', todo:'請大家看設計稿；確定要印幾張', who:'錦坤' },
+  { s:'y', t:'🖼️ 宣傳海報', now:'已有第 2 版（錦坤負責）', todo:'兒童遊戲攤位的圖示要再改', who:'錦坤、貞秀' },
+  { s:'y', t:'📖 親子讀經班表演', now:'流程排了 5 段讀經表演（儲、如、善各班輪流）；但老師們的動力不太夠', todo:'請益琳、錦坤助理分享怎麼跟家長溝通、提高參加意願', who:'貞秀' },
+];
+const TL = [
+  ['08:30','g','各工作單位人員報到、公所前廣場場佈'],
+  ['09:00','g','市集開始、各工作人員天幕場佈'],
+  ['10:00','g','物資發放開始'],
+  ['10:20','g','長官、貴賓簽到'],
+  ['10:30','g','開場表演：壽山太鼓'],
+  ['10:40','g','長官貴賓／區長／全真致詞及亮點儀式'],
+  ['11:00','g','致贈感謝狀（捐贈單位／讀經里長）'],
+  ['11:10','l','第一次摸彩'],
+  ['11:20','q','讀經表演 1：儲1・如1・善1'],
+  ['11:50','l','第二次摸彩'],
+  ['11:55','q','讀經表演 2：儲2・如2・善2'],
+  ['12:25','l','第三次摸彩'],
+  ['12:30','q','讀經表演 3：儲3・如3・善3・儲4'],
+  ['13:10','l','第四次摸彩'],
+  ['13:15','q','讀經表演 4：如4・儲5・如5・儲6'],
+  ['13:55','l','第五次摸彩'],
+  ['14:00','q','讀經表演 5：儲7・如6・儲8・如7'],
+  ['14:40','l','第六次摸彩'],
+  ['14:50','q','收尾、場復'],
 ];
 document.getElementById('list').innerHTML = ITEMS.map(it => `
   <div class="item" style="--sc:${S[it.s][1]}">
@@ -225,6 +368,7 @@ document.getElementById('list').innerHTML = ITEMS.map(it => `
     <div class="row"><span>要做：</span><b>${it.todo}</b></div>
     <div class="who">👤 負責：${it.who}</div>
   </div>`).join('');
+document.getElementById('tl').innerHTML = TL.map(([t,k,x]) => `<div class="tr t-${k}"><time>${t}</time><span>${x}</span></div>`).join('');
 </script>
 <script src="opinion.js" data-board="嘉年華園遊會 工作進度"></script>
 </body>
