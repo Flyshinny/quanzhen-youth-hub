@@ -19,6 +19,10 @@ header p{margin:8px 0 0;opacity:.92;font-size:clamp(13px,4vw,16px);line-height:1
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .sec{margin:22px 0 10px;font-size:15px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:8px}
 .sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.past{margin:40px -14px 6px;padding:14px 18px;background:#5d544c;color:#fff;text-align:center;border-top:4px solid var(--gold);border-bottom:4px solid var(--gold)}
+.past span{display:block;font-size:19px;font-weight:700;letter-spacing:2px}
+.past small{display:block;font-size:14px;opacity:.85;margin-top:2px}
+@media(min-width:720px){.past{margin-left:0;margin-right:0;border-radius:12px}}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-left:7px solid var(--c);border-radius:14px;padding:16px 16px 14px;text-decoration:none;color:inherit;box-shadow:0 2px 6px #0000000d;transition:transform .12s,box-shadow .12s;position:relative}
@@ -165,7 +169,8 @@ function render(f){
     .filter(([g]) => f === 'all' || f === g)
     .map(([g, name]) => {
       const cs = ITEMS.map((it, i) => it.group === g ? cardHtml(it, i) : '').join('');
-      return cs ? `<div class="sec">${name}</div><div class="grid">${cs}</div>` : '';
+      const past = g === 'rally' ? `<div class="past"><span>🗂️ 以下是過去的活動</span><small>成果紀錄與檢討，供明年參考</small></div>` : '';
+      return cs ? `${past}<div class="sec">${name}</div><div class="grid">${cs}</div>` : '';
     }).join('');
 }
 document.getElementById('chips').onclick = e => {
