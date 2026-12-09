@@ -182,34 +182,37 @@ td small,th small{color:var(--mute);font-weight:400}
 
 <div class="wrap">
   <div class="box urgent" style="text-align:center">
-    <h2 class="nk">📢 下次籌備會議改期</h2>
-    <p style="font-size:1.25em;margin:.3em 0"><b>本週三 12/9（三）晚上</b></p>
-    <p class="note" style="margin:0">請籌備學長預留時間，準時出席 🙏</p>
+    <h2 class="nk">📋 12/9 籌備會議定案了</h2>
+    <p style="font-size:1.12em;margin:.3em 0"><b>共 20 個攤位・摸彩 85 份 12 萬元・券印 3,000 份・報名延到 12/27</b></p>
+    <p class="note" style="margin:0">7 個工作組都有負責單位了，詳見下方 👇</p>
   </div>
 
   <div class="sum">
-    <div style="--c:var(--red)"><b>2</b>🔴 等決定</div>
-    <div style="--c:var(--yel)"><b>9</b>🟡 進行中</div>
-    <div style="--c:var(--grn)"><b>0</b>🟢 已完成</div>
+    <div style="--c:var(--red)"><b id="n-r">0</b>🔴 等決定</div>
+    <div style="--c:var(--yel)"><b id="n-y">0</b>🟡 進行中</div>
+    <div style="--c:var(--grn)"><b id="n-g">0</b>🟢 已完成</div>
   </div>
 
   <div class="box urgent">
     <h2 class="nk">⏰ 最急的 3 件事</h2>
     <ol>
-      <li><b>報名作業</b>到 <b>12/20</b> 截止（姓名＋聯絡窗口，免費）</li>
-      <li>決定<b>帳篷</b>用哪一家（便宜的那家可省約 2.75 萬）</li>
-      <li>確定<b>摸彩獎品份數</b>（300 份還是 380 份），繼續招募獎品</li>
+      <li><b>報名</b>到 <b>12/27</b> 截止，全真各區請統計參與人數和工作人員名單</li>
+      <li>確認<b>經費來源和分攤</b>：全真道院要分攤多少？</li>
+      <li>確認<b>道親蔬食攤位</b>餐點與份數、<b>6 個遊戲攤位</b>內容與闖關禮品</li>
     </ol>
     <img class="peek" src="img/cv_zhong.webp" alt="">
   </div>
 
   <div class="box ok">
-    <h2 class="nk">✅ 已確認（12/6）</h2>
+    <h2 class="nk">✅ 已確認（12/9 會議）</h2>
     <ol>
-      <li>園遊券面額 <b>30・30・20・10・10，合計 100 元</b></li>
-      <li>活動年度是 <b>116 年</b></li>
-      <li>活動名稱（12/9 改定）：<b>桃園市龜山區116年「喜閱龜山・羊溢幸福」－親子共讀傳書香・寒冬送暖暖人心活動</b>，大標<b>「喜閱龜山・羊溢幸福」</b></li>
-      <li>時間地點（12/9）：<b>9:00–15:00、龜山區公所前廣場</b></li>
+      <li>活動名稱：<b>桃園市龜山區116年「喜閱龜山・羊溢幸福」親子共讀傳書香・寒冬送暖暖人心活動</b></li>
+      <li>時間地點：<b>116/1/17（日）9:00–15:00、龜山區公所前廣場</b></li>
+      <li>攤位共 <b>20 個</b>：外聘蔬食攤車 8、道親蔬食 4、親子遊戲 6、服務 2</li>
+      <li>摸彩 <b>85 份、12 萬元</b>，特別獎是 iPad</li>
+      <li>印券：<b>摸彩＋園遊券合併版 2,000 份、單獨園遊券 1,000 份</b>，點數 30+30+20+10+5+5</li>
+      <li>遊覽車 <b>16 部</b>（8＋8），廠商已確定</li>
+      <li>活動海報已完成</li>
     </ol>
     <img class="peek" src="img/cv_zhen.webp" alt="">
   </div>
@@ -217,7 +220,8 @@ td small,th small{color:var(--mute);font-weight:400}
   <div class="box warn">
     <h2 class="nk">🔍 資料對不上的地方（請確認）</h2>
     <ol>
-      <li><b>摸彩份數</b>：人力配置寫 300 個獎項；經費表下方新規劃是 <b>380 份、約 14.5 萬</b>，但預算列還是 300 份、12.5 萬</li>
+      <li><b>服務攤位</b>：會議摘要文字寫 3 個（摸彩兌換、道親服務、貴賓休息區），表格寫 2 個；合計 20 攤是用 2 個算的</li>
+      <li><b>摘要的日期</b>寫成「115/1/17」，應該是 <b>116/1/17</b></li>
     </ol>
   </div>
 
@@ -292,10 +296,78 @@ td small,th small{color:var(--mute);font-weight:400}
     <p class="note">建議 12/9（三）晚上開會先定：費用分攤、平面圖、雨天備案、園遊券結算方式，後面的事才推得動。</p>
   </div>
 
+  <div class="sec" style="--c:#f27a1e"><span>🏕️ 攤位規劃（共 20 攤）</span></div>
+  <div class="box">
+    <table>
+      <tr><th>攤位</th><th>時間</th><th class="n">攤數</th><th class="n">份數</th><th class="n">預算</th></tr>
+      <tr><td>外聘蔬食攤車</td><td>11:00–15:00</td><td class="n">8</td><td class="n">1,600</td><td class="n">120,000</td></tr>
+      <tr><td>道親蔬食攤位</td><td>11:00–15:00</td><td class="n">4</td><td class="n">1,200<br><small>暫估</small></td><td class="n">60,000</td></tr>
+      <tr><td>親子遊戲</td><td>09:00–15:00</td><td class="n">6</td><td class="n"><small class="wait">待確認</small></td><td class="n"><small class="wait">待確認</small></td></tr>
+      <tr><td>服務攤位</td><td>08:30–16:00</td><td class="n">2</td><td class="n">—</td><td class="n"><small class="wait">待確認</small></td></tr>
+    </table>
+    <p class="note">蔬食合計暫估 2,800 份，以 1,500 人算，每人約 1.87 份。外聘攤車左右兩側各 4 攤，中央通道要保持暢通。</p>
+  </div>
+  <div class="grid">
+    <div class="box">
+      <h2 class="nk">🚚 外聘蔬食攤車 8 攤</h2>
+      <p class="note" style="margin-top:0">保底方式，每攤 200 份、15,000 元；餐點要符合素食規範、不用明火</p>
+      <table>
+        <tr><th>攤位</th><th>餐點</th></tr>
+        <tr><td>海豚哥</td><td>素食米血糕</td></tr>
+        <tr><td>菇燒丸</td><td>素食章魚燒</td></tr>
+        <tr><td>珍巧</td><td>炸臭豆腐、蚵仔煎</td></tr>
+        <tr><td>凰阿瑪</td><td>墨西哥捲餅</td></tr>
+        <tr><td>菇G</td><td>素椒麻雞</td></tr>
+        <tr><td>山本</td><td>炸蛋蔥油餅、手搖飲</td></tr>
+        <tr><td>裕寺</td><td>綜合炸物</td></tr>
+        <tr><td>愛米堡</td><td>大腸包小腸</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h2 class="nk">🍱 道親蔬食攤位 4 攤</h2>
+      <p class="note" style="margin-top:0">預算共 6 萬元；各攤份數、餐點、費用分攤<b class="wait">待確認</b></p>
+      <table>
+        <tr><th>負責單位</th><th>餐點</th></tr>
+        <tr><td>天龍</td><td>壽司卷、河粉卷【待確認】</td></tr>
+        <tr><td>天翔</td><td>清蒸臭豆腐、油飯</td></tr>
+        <tr><td>天如</td><td>魯味</td></tr>
+        <tr><td>天選</td><td>飲料攤</td></tr>
+      </table>
+      <h2 class="nk" style="margin-top:14px">🎯 親子遊戲 6 攤</h2>
+      <p class="note" style="margin-top:0">天隆、天儲協助規劃；用闖關卡，6 關全過送禮物。原場地圖只有 4 個遊戲攤位，要再加 2 個。</p>
+    </div>
+  </div>
+
+  <div class="sec" style="--c:#7651a3"><span>👥 工作分組</span></div>
+  <div class="box">
+    <table>
+      <tr><th>組別</th><th>負責單位</th><th>工作內容</th></tr>
+      <tr><td>舞台／摸彩組</td><td>至善</td><td>舞台活動、表演流程、摸彩及獎品管理</td></tr>
+      <tr><td>禮節組</td><td>天如</td><td>貴賓接待、禮節及引導</td></tr>
+      <tr><td>攤位組</td><td>天儲</td><td>蔬食攤位、遊戲攤位、攤商協調</td></tr>
+      <tr><td>總務組</td><td>天如</td><td>場地配置、設備物資、環境維護</td></tr>
+      <tr><td>人事組</td><td>天儲</td><td>工作人員招募、統計、人力調度</td></tr>
+      <tr><td>公關組</td><td>至善協助</td><td>對外聯繫、活動宣傳、邀請</td></tr>
+      <tr><td>影音組</td><td>全真</td><td>攝影、錄影、影像紀錄</td></tr>
+    </table>
+  </div>
+
+  <div class="sec" style="--c:#2fa8e0"><span>📝 報名與宣傳</span></div>
+  <div class="box">
+    <table>
+      <tr><td>報名期間</td><td>即日起到 <b>12/27</b></td></tr>
+      <tr><td>報名方式</td><td>Google 表單　<a href="https://forms.gle/zmqexxMmH4q12vnPA" target="_blank" rel="noopener">👉 點這裡報名</a></td></tr>
+      <tr><td>活動海報</td><td>已完成</td></tr>
+      <tr><td>活動流程</td><td>本週提供</td></tr>
+      <tr><td>活動邀請函</td><td>等公所提供</td></tr>
+      <tr><td>參與人員</td><td>全真各區統計參與人數</td></tr>
+    </table>
+  </div>
+
   <div class="sec" style="--c:#f27a1e"><span>🎪 各項工作</span></div>
   <div class="grid" id="list"></div>
 
-  <div class="sec" style="--c:#7651a3"><span>🕘 當天活動流程（10/30 草案 v2）</span></div>
+  <div class="sec" style="--c:#7651a3"><span>🕘 當天活動流程（10/30 草案 v2，新版本週提供）</span></div>
   <div class="box">
     <div class="legend"><span class="t-g">公所</span><span class="t-q">全真道院</span><span class="t-l">🎁 摸彩</span></div>
     <div class="tl" id="tl"></div>
@@ -303,7 +375,7 @@ td small,th small{color:var(--mute);font-weight:400}
   </div>
 
   <div class="sec" style="--c:#e53a1f"><span>🙋 人力配置建議（共 34 人）</span></div>
-  <div class="total"><b class="nk">34 人</b> ＝ 舞台表演組 <b>14</b> ＋ 摸彩組 <b>20</b><small>參與人數約 1,200 人・摸彩獎項 300 個</small></div>
+  <div class="total"><b class="nk">34 人</b> ＝ 舞台表演組 <b>14</b> ＋ 摸彩組 <b>20</b><small>這是早先的建議（當時以 1,200 人、摸彩 300 份估算）；12/9 已改成 7 個工作組，摸彩改為 85 份</small></div>
   <div class="grid">
     <div class="box team" style="--c:#2a5db0">
       <h2 class="nk">🎤 舞台表演組 14 人</h2>
@@ -345,14 +417,15 @@ td small,th small{color:var(--mute);font-weight:400}
     <p class="note">以上只算舞台和摸彩兩組，不含其他攤位、交通、服務台及安全維護人員。</p>
   </div>
 
-  <div class="sec" style="--c:#c8962e"><span>💰 經費總覽（11/18 修 v4）</span></div>
+  <div class="sec" style="--c:#c8962e"><span>💰 經費總覽（12/9 會議）</span></div>
   <div class="money">
     <div><small>公所</small><b>400,900</b></div>
-    <div class="me"><small>全真</small><b>502,895</b></div>
-    <div><small>合計</small><b>903,795</b></div>
+    <div class="me"><small>全真</small><b>426,400</b></div>
+    <div><small>合計</small><b>827,300</b></div>
   </div>
   <div class="box">
-    <h2 class="nk">全真負責的 9 項</h2>
+    <h2 class="nk">全真負責的項目（11/18 v4 明細）</h2>
+    <p class="note" style="margin-top:0">12/9 全真總額已改為 <b>426,400</b>，下面是舊明細（合計 502,895），新明細<b class="wait">待更新</b></p>
     <table>
       <tr><th>項目</th><th class="n">金額</th></tr>
       <tr><td>100 元點券 2,000 份<br><small>公所 50 份・低收 780 戶</small></td><td class="n">200,000</td></tr>
@@ -368,16 +441,16 @@ td small,th small{color:var(--mute);font-weight:400}
     </table>
   </div>
 
-  <div class="sec" style="--c:#ef7ab0"><span>🎁 摸彩獎品規劃（新版 380 份）</span></div>
+  <div class="sec" style="--c:#ef7ab0"><span>🎁 摸彩獎品（12/9 定案 85 份）</span></div>
   <div class="box">
     <table>
-      <tr><th>獎項</th><th>獎品</th><th class="n">份數</th><th class="n">小計</th></tr>
-      <tr><td>特別獎</td><td>大同電鍋（3,000 元）</td><td class="n">10</td><td class="n">30,000</td></tr>
-      <tr><td>一獎</td><td>電毯（1,000 元）</td><td class="n">30</td><td class="n">30,000</td></tr>
-      <tr><td>二獎</td><td>舒特膚潤膚乳（500 元）</td><td class="n">40</td><td class="n">20,000</td></tr>
-      <tr><td>三獎</td><td>全聯禮券（300 元）</td><td class="n">100</td><td class="n">30,000</td></tr>
-      <tr><td>普獎</td><td>環保吸管 58 份、暖暖包（100 元）</td><td class="n">200</td><td class="n">20,000</td></tr>
-      <tr><th>合計</th><th></th><th class="n">380</th><th class="n">約 145,000</th></tr>
+      <tr><th>獎項</th><th>獎品</th><th class="n">單份</th><th class="n">份數</th><th class="n">小計</th></tr>
+      <tr><td>特別獎</td><td>iPad</td><td class="n">15,000</td><td class="n">2</td><td class="n">30,000</td></tr>
+      <tr><td>一獎</td><td><small class="wait">待確認</small></td><td class="n">10,000</td><td class="n">3</td><td class="n">30,000</td></tr>
+      <tr><td>二獎</td><td><small class="wait">待確認</small></td><td class="n">5,000</td><td class="n">5</td><td class="n">25,000</td></tr>
+      <tr><td>三獎</td><td>全聯禮券</td><td class="n">1,000</td><td class="n">25</td><td class="n">25,000</td></tr>
+      <tr><td>普獎</td><td>素香鬆＋暖暖包</td><td class="n">200</td><td class="n">50</td><td class="n">10,000</td></tr>
+      <tr><th>合計</th><th></th><th></th><th class="n">85</th><th class="n">120,000</th></tr>
     </table>
   </div>
 
@@ -396,38 +469,50 @@ td small,th small{color:var(--mute);font-weight:400}
     </table>
   </div>
 
-  <div class="sec" style="--c:#36a14a"><span>💬 待討論的問題</span></div>
+  <div class="sec" style="--c:#36a14a"><span>📌 12/9 會議待辦 13 項</span></div>
   <div class="box">
-    <ul class="ask">
-      <li>費用怎麼分攤？全真道院要分攤多少？</li>
-      <li>道親攤位要準備多少份數？</li>
-      <li>遊覽車 8＋8 部＝16 部</li>
-      <li>小夜市攤位約 12 萬（保底）</li>
-      <li>要設垃圾分類區</li>
-    </ul>
+    <ol>
+      <li>確認道親蔬食攤位餐點內容及各攤份數</li>
+      <li>確認活動經費來源及各單位分攤方式</li>
+      <li>確認全真道院應分攤的費用</li>
+      <li>統計全真各區參與人數及工作人員名單</li>
+      <li>確認 6 個親子遊戲攤位內容、闖關禮品及預算</li>
+      <li>確認摸彩一獎、二獎獎品內容</li>
+      <li>完成摸彩券、園遊券及闖關卡設計與印製</li>
+      <li>完成活動海報設計及宣傳</li>
+      <li>本週提供活動流程及邀請函</li>
+      <li>確認垃圾分類區位置及清運方式</li>
+      <li>修正場地平面配置圖，增加 2 個遊戲攤位</li>
+      <li>確認服務攤位及貴賓休息區配置</li>
+      <li>持續追蹤報名情形，12/27 截止</li>
+    </ol>
   </div>
 
   <footer>
     <div class="friends">
       <img src="img/cv_quan.webp" alt=""><img src="img/cv_zhong.webp" alt=""><img src="img/cv_zhen.webp" alt=""><img src="img/cv_rui2.webp" alt=""><img src="img/cv_shu2.webp" alt="">
     </div>
-    <p>資料來源：12/6 LINE 討論、活動流程表（10/30 草案 v2）、經費概算（11/18 修 v4）、人力配置建議・有新進度會再更新<br>一起把園遊會辦得熱鬧又溫馨 🎈</p>
+    <p>資料來源：12/9 籌備會議摘要、12/6 LINE 討論、活動流程表（10/30 草案 v2）、經費概算（11/18 修 v4）・有新進度會再更新<br>一起把園遊會辦得熱鬧又溫馨 🎈</p>
   </footer>
 </div>
 
 <script>
 const S = { r:['等決定','var(--red)'], y:['進行中','var(--yel)'], g:['完成','var(--grn)'] };
 const ITEMS = [
-  { s:'r', t:'🎁 摸彩獎品', now:'新規劃 380 份、約 14.5 萬（電鍋、電毯、潤膚乳、全聯禮券、暖暖包）；目前有益琳助理提供的環保吸管 58 份', todo:'確定 300 還是 380 份；請青年道親推薦獎品', who:'錦坤、青年道親' },
-  { s:'r', t:'💵 費用分攤', now:'經費合計 903,795 元：公所 400,900、全真 502,895', todo:'費用怎麼分攤？全真道院要分攤多少？', who:'待討論' },
-  { s:'y', t:'🏷️ 活動名稱與券上標題', now:'12/9 改定大標「喜閱龜山・羊溢幸福」；摸彩＋點數券、單純摸彩券、園遊券三款都已換成新名稱', todo:'確認用哪一款券、券面文字後送印', who:'錦坤' },
-  { s:'y', t:'📝 報名作業', now:'即日起到 12/20，填姓名＋聯絡窗口，免費', todo:'12/20 前完成報名', who:'各單位' },
-  { s:'y', t:'🙋 人力配置', now:'建議 34 人：舞台表演組 14 人、摸彩組 20 人（不含攤位、交通、服務台、安全維護）', todo:'各工作排定負責的人', who:'待分配' },
-  { s:'y', t:'🎟️ 100 元園遊券', now:'已確定面額 30・30・20・10・10（合計 100 元），每格 5 公分見方、一條長 25 公分；新設計稿已完成', todo:'請廠商估價', who:'錦坤' },
-  { s:'y', t:'⛺ 帳篷、場地設備', now:'兩家已報價，群眾帆布比品嘉便宜約 27,500 元', todo:'決定用哪一家；預算表也要跟著改', who:'錦坤' },
-  { s:'y', t:'🎫 摸彩券', now:'新設計稿已完成：左右聯 18×7 公分，摸彩聯填姓名、電話、電子信箱', todo:'請大家看設計稿；確定要印幾張', who:'錦坤' },
-  { s:'y', t:'🖼️ 宣傳海報', now:'已有第 2 版（錦坤負責）', todo:'兒童遊戲攤位的圖示要再改', who:'錦坤、貞秀' },
-  { s:'y', t:'📖 親子讀經班表演', now:'流程排了 5 段讀經表演（儲、如、善各班輪流）；但老師們的動力不太夠', todo:'請益琳、錦坤助理分享怎麼跟家長溝通、提高參加意願', who:'貞秀' },
+  { s:'r', t:'💵 經費與分攤', now:'12/9 經費合計 827,300 元：公所 400,900、全真 426,400', todo:'確認經費來源、各單位怎麼分攤、全真道院要分攤多少', who:'待討論' },
+  { s:'r', t:'🎁 摸彩獎品', now:'定案 85 份、12 萬元：特別獎 iPad 2 份、三獎全聯禮券 25 份、普獎素香鬆＋暖暖包 50 份', todo:'確認一獎（3 份）、二獎（5 份）的獎品', who:'舞台／摸彩組（至善）' },
+  { s:'r', t:'🎯 親子遊戲攤位', now:'6 攤，天隆、天儲協助規劃；用闖關卡，6 關全過送禮物', todo:'確認遊戲內容、闖關卡、禮品數量、人力和預算', who:'攤位組（天儲）、天隆' },
+  { s:'y', t:'🍱 道親蔬食攤位', now:'4 攤：天龍、天翔、天如、天選；預算 6 萬元，暫估 1,200 份', todo:'確認各攤餐點、份數和費用分攤', who:'攤位組（天儲）' },
+  { s:'y', t:'🚚 外聘蔬食攤車', now:'8 攤、每攤 200 份，共 1,600 份、12 萬元（保底）', todo:'確認餐點都符合素食規範、不用明火', who:'攤位組（天儲）' },
+  { s:'y', t:'🎟️ 摸彩券・園遊券・闖關卡', now:'印 3,000 份：合併版 2,000、單獨園遊券 1,000；點數 30+30+20+10+5+5，三款設計稿都是 21×10 公分', todo:'設計闖關卡（配合 6 個遊戲攤位）；完成印製', who:'設計、印製已分工' },
+  { s:'y', t:'📝 報名與人員統計', now:'即日起到 12/27，用 Google 表單報名', todo:'全真各區統計參與人數和工作人員名單', who:'人事組（天儲）、各區' },
+  { s:'y', t:'🗺️ 場地配置', now:'照公所大樓周邊平面圖；要有營本部、服務台、醫護室、貴賓休息區、垃圾分類區', todo:'平面圖加 2 個遊戲攤位；確認服務攤位、貴賓休息區、垃圾分類區位置和清運', who:'總務組（天如）' },
+  { s:'y', t:'🕘 活動流程、邀請函', now:'目前是 10/30 草案', todo:'本週提供新流程；邀請函等公所提供', who:'公所' },
+  { s:'y', t:'⛺ 帳篷、場地設備', now:'兩家已報價，群眾帆布比品嘉便宜約 27,500 元', todo:'決定用哪一家；預算表也要跟著改', who:'總務組（天如）' },
+  { s:'y', t:'🖼️ 宣傳海報', now:'海報已完成', todo:'開始宣傳、邀請', who:'公關組（至善協助）' },
+  { s:'y', t:'📖 親子讀經班表演', now:'流程排了 5 段讀經表演（儲、如、善各班輪流）；老師們的動力不太夠', todo:'請助理們分享怎麼跟家長溝通、提高參加意願', who:'讀經班' },
+  { s:'g', t:'🚌 遊覽車', now:'8＋8 共 16 部，廠商已確定', todo:'—', who:'已完成' },
+  { s:'g', t:'🏷️ 活動名稱', now:'「喜閱龜山・羊溢幸福」，券上都已換成新名稱', todo:'—', who:'已完成' },
 ];
 const TL = [
   ['08:30','g','各工作單位人員報到、公所前廣場場佈'],
@@ -457,6 +542,7 @@ document.getElementById('list').innerHTML = ITEMS.map(it => `
     <div class="row"><span>要做：</span><b>${it.todo}</b></div>
     <div class="who">👤 負責：${it.who}</div>
   </div>`).join('');
+['r','y','g'].forEach(k => document.getElementById('n-'+k).textContent = ITEMS.filter(i => i.s===k).length);
 document.getElementById('tl').innerHTML = TL.map(([t,k,x]) => `<div class="tr t-${k}"><time>${t}</time><span>${x}</span></div>`).join('');
 </script>
 <script src="opinion.js" data-board="嘉年華園遊會 工作進度"></script>
