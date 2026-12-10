@@ -58,6 +58,14 @@ th{background:var(--gold2);white-space:nowrap}
 td.t{white-space:nowrap;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .todo li{margin:0 0 8px}
 .tbc{display:inline-block;font-size:12px;background:#fdeceb;color:var(--wu);border-radius:6px;padding:0 6px;margin-left:4px}
+.season{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 6px}
+.st{background:var(--gold2);border-radius:12px;padding:12px 14px;position:relative}
+.st .m{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:700}
+.st b{display:block;margin:6px 0 2px;font-size:16px}
+.st p{margin:0;font-size:14px}
+.st.final{background:linear-gradient(120deg,var(--wu2),var(--wen2))}
+.st.final .m{background:var(--wu)}
+@media (max-width:700px){.season{grid-template-columns:1fr}}
 footer{text-align:center;color:var(--sub);font-size:12px;padding:6px 0 90px}
 @media (max-width:600px){main{padding:12px}section{padding:16px 14px}.why{grid-template-columns:1fr}.zones{grid-template-columns:1fr}.tt{grid-template-columns:28px 1fr}.tt span:last-child{grid-column:2;text-align:left}}
 </style>
@@ -70,15 +78,15 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:6px 0 90px}
   <p class="note">規劃建議（初稿）・115/12/10 整理・標題與項目供討論，尚未定案</p>
 </div></header>
 <nav><div class="in">
-  <a href="#w1">為什麼轉型</a><a href="#w2">標題</a><a href="#w3">武・團體賽</a><a href="#w4">文・桌遊</a><a href="#w5">交流設計</a><a href="#w6">流程</a><a href="#w7">待確認</a>
+  <a href="#w1">為什麼轉型</a><a href="#w2">標題</a><a href="#w3">武・團體賽</a><a href="#w4">文・桌遊</a><a href="#w5">全年賽程</a><a href="#w6">流程</a><a href="#w7">待確認</a>
 </div></nav>
 
 <main>
 <section id="w1" class="focus">
   <h2>一句話結論</h2>
-  <p class="lead">明年大會師改成「文武競賽」：武的拚團結、文的拚智慧，用跨區組隊讓青年在比賽中自然交流。</p>
+  <p class="lead">明年大會師改成「文武競賽」：各單位 1 月起組隊練習，一路從單位內賽、跨區交流賽比到大會師決賽；當天沒進決賽的學長當啦啦隊，一起參加交流活動。</p>
   <div class="why">
-    <div><b>回應今年回饋①：交流太少</b>今年最多人提「青年交流與論壇時間不夠」，比賽需要合作，交流自然發生。</div>
+    <div><b>回應今年回饋①：交流太少</b>今年最多人提「青年交流與論壇時間不夠」；全年練習與比賽讓單位內更凝聚，跨區交流賽和當天交流活動讓各區互相認識。</div>
     <div><b>回應今年回饋②：對象太廣</b>有回饋提到年齡層太廣、像三代大會；競賽型活動以青年為主角，定位更清楚。</div>
   </div>
 </section>
@@ -93,7 +101,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:6px 0 90px}
     <div class="tt"><span class="no">5</span><b>忠恕青年運動會：一起拚，一起成</b><span>最白話，長輩學生都懂</span></div>
   </div>
   <h3>小標題</h3>
-  <div class="chips"><span>汗水裡見團結，遊戲中見智慧</span><span>不比誰最強，只比誰最團結</span><span>跨區組隊，一場比賽認識一群新朋友</span><span>動起來的道場，玩出來的情誼</span></div>
+  <div class="chips"><span>汗水裡見團結，遊戲中見智慧</span><span>不比誰最強，只比誰最團結</span><span>單位練兵，跨區交流，大會師決戰</span><span>動起來的道場，玩出來的情誼</span></div>
   <h3>場區名稱</h3>
   <div class="zones">
     <div style="background:var(--wu2)"><b style="color:var(--wu)">⚔️ 武鬥場</b>青春競技場・團體賽</div>
@@ -125,12 +133,26 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:6px 0 90px}
 </section>
 
 <section id="w5">
-  <h2>🤝 讓比賽變成交流</h2>
+  <h2>🗓️ 全年賽程與交流 <small>116 年</small></h2>
+  <p class="muted" style="margin-top:-6px">各單位自行編組，練一整年，一路比到大會師。</p>
+  <div class="season">
+    <div class="st"><span class="m">1–6 月</span><b>🏋️ 單位內編組・訓練</b><p>各單位組隊，利用現有班程時間練習武、文各項目。</p></div>
+    <div class="st"><span class="m">7–9 月</span><b>🏅 單位內賽</b><p>單位內比賽，選出各項目代表隊。</p></div>
+    <div class="st"><span class="m">10–11 月</span><b>🤝 跨區交流賽</b><p>各單位勝出隊伍跨區比賽，以賽會友、互相認識。</p></div>
+    <div class="st final"><span class="m">大會師當天</span><b>🏆 決賽＋交流</b><p>進入決賽的隊伍上場爭冠；其他學長擔任啦啦隊、參加交流活動。</p></div>
+  </div>
+  <h3>大會師當天：人人有角色</h3>
   <ul class="tips">
-    <li><b>兩種隊伍並行：</b>「跨區混編隊」報名後抽籤，把不同區的人編在一起；拔河等有榮譽感的項目保留「各區代表隊」。</li>
-    <li><b>文武合計：</b>動態＋靜態一起計分，選出「文武總冠軍」；另設最佳精神獎、最佳應援獎，人人有機會。</li>
-    <li><b>人人有角色：</b>不上場的人可以當啦啦隊、裁判、計分員、攝影。</li>
-    <li><b>同隊一起吃飯：</b>午餐依隊伍坐，延續上午的默契。</li>
+    <li><b>決賽隊伍：</b>在武鬥場、文思堂爭奪各項冠軍與「文武總冠軍」。</li>
+    <li><b>未進決賽的單位：</b>擔任啦啦隊幫自己的單位加油，並參加下面的交流活動。</li>
+    <li><b>獎項：</b>各項冠軍、文武總冠軍；另設最佳應援獎、最佳精神獎，啦啦隊也有機會得獎。</li>
+  </ul>
+  <h3>當天交流活動（建議）</h3>
+  <ul class="tips">
+    <li><b>跨區混編闖關：</b>報到時抽籤，把不同單位的人編成小隊一起闖關（不計入決賽成績）。</li>
+    <li><b>桌遊體驗區：</b>拉密、合作型桌遊開放自由玩，和其他區的學長同桌。</li>
+    <li><b>青年交流圈：</b>各單位分享這一年組隊練習的心得、班程經驗，小組圍坐聊天。</li>
+    <li><b>午餐混坐：</b>午餐不依單位坐，和其他區的學長一起吃。</li>
   </ul>
 </section>
 
@@ -138,12 +160,13 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:6px 0 90px}
   <h2>🕘 一日流程草案</h2>
   <table>
     <tr><th>時間</th><th>內容</th></tr>
-    <tr><td class="t">08:30</td><td>報到、分隊、領隊伍顏色（隊服或頭巾）</td></tr>
+    <tr><td class="t">08:30</td><td>報到、抽交流小隊、各單位啦啦隊就位</td></tr>
     <tr><td class="t">09:00</td><td>開幕、點傳師勉勵（15 分鐘內）、全體暖身</td></tr>
-    <tr><td class="t">09:30</td><td>第一輪：武鬥場、文思堂預賽同時進行</td></tr>
-    <tr><td class="t">12:00</td><td>午餐（同隊一起坐）</td></tr>
-    <tr><td class="t">13:00</td><td>第二輪：準決賽</td></tr>
-    <tr><td class="t">15:00</td><td>決賽：拔河壓軸，全場加油</td></tr>
+    <tr><td class="t">09:30</td><td>文思堂決賽（拉密、搶答等）＋交流活動（混編闖關、桌遊體驗）同時進行</td></tr>
+    <tr><td class="t">12:00</td><td>午餐（不同單位混坐交流）</td></tr>
+    <tr><td class="t">13:00</td><td>武鬥場決賽（躲避飛盤、排球、接力等），啦啦隊應援</td></tr>
+    <tr><td class="t">14:30</td><td>青年交流圈（各單位分享一年練習心得）</td></tr>
+    <tr><td class="t">15:15</td><td>拔河總決賽壓軸，全場加油</td></tr>
     <tr><td class="t">16:00</td><td>頒獎、大合照、閉幕</td></tr>
   </table>
 </section>
@@ -151,8 +174,10 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:6px 0 90px}
 <section id="w7">
   <h2>📌 需要先確認的事</h2>
   <ol class="todo">
-    <li><b>場地：</b>忠恕道院有沒有球場或大空地？沒有的話要借學校或運動中心。<span class="tbc">待確認</span></li>
+    <li><b>大會師當天場地：</b>忠恕道院有沒有球場或大空地？沒有的話要借學校或運動中心。<span class="tbc">待確認</span></li>
     <li><b>日期：</b>戶外要避開雨季，並準備雨天備案（全部改室內靜態賽）。<span class="tbc">待確認</span></li>
+    <li><b>練習與交流賽場地：</b>各單位 1–6 月練習、10–11 月跨區交流賽的場地和日期。<span class="tbc">待確認</span></li>
+    <li><b>各單位窗口：</b>每個單位找一位負責組隊與練習的學長。<span class="tbc">待確認</span></li>
     <li><b>保險與安全：</b>動態賽辦活動保險，現場要有急救人員和急救箱。</li>
     <li><b>參加年齡：</b>是否訂年齡範圍（例如 15–40 歲），長輩擔任裁判與加油團。<span class="tbc">待確認</span></li>
     <li><b>標題：</b>從五個大標中選一個，再配小標。</li>
