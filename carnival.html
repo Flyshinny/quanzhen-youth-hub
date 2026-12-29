@@ -7,43 +7,34 @@
 <title>喜閱龜山・羊溢幸福｜工作進度</title>
 <style>
 @font-face{font-family:NK;src:url("fonts/naikai-carnival.woff2") format("woff2");font-display:swap}
-:root{--ink:#4a2f22;--mute:#8a6e5c;--line:#f0dcc2;--red:#e0533d;--yel:#eea21b;--grn:#36a14a;--org:#f27a1e;--sky:#2fa8e0;--pink:#ef7ab0}
+:root{--ink:#4a1a12;--mute:#8a6e5c;--line:#ecd3a0;--red:#e0533d;--yel:#eea21b;--grn:#36a14a;--org:#f27a1e;--sky:#2fa8e0;--pink:#ef7ab0}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.6;
-  background:#fff8ec;
-  background-image:radial-gradient(#ffd27a55 2px,transparent 2.5px),radial-gradient(#9fd8f455 2px,transparent 2.5px);
+  background:#fdf5e4;
+  background-image:radial-gradient(#e2b65a55 2px,transparent 2.5px),radial-gradient(#e0705c33 2px,transparent 2.5px);
   background-size:46px 46px,46px 46px;background-position:0 0,23px 23px}
 .nk{font-family:NK,"Noto Sans TC","Microsoft JhengHei",sans-serif}
 
-/* ===== 頁首：天空、彩旗、草地、帳篷、吉祥物 ===== */
-header{position:relative;overflow:hidden;text-align:center;padding:46px 16px 0;
-  background:linear-gradient(#78ccf2 0%,#bfe8fb 55%,#e6f7ff 100%)}
-.bunting{position:absolute;left:0;top:0;width:100%;height:38px}
-.cloud{position:absolute;fill:#fff;opacity:.9}
-.wheel{position:absolute;right:-30px;top:40px;width:180px;opacity:.35}
-header .subt{position:relative;z-index:2;margin-top:6px;font-size:clamp(20px,6vw,28px);color:#4a2f22;-webkit-text-stroke:5px #fff;paint-order:stroke fill}
-header .subt .r{color:#e53a1f}header .subt .g{color:#25993a}
-header h1{position:relative;z-index:2;margin:0;font-weight:400;font-size:clamp(30px,9vw,46px);line-height:1.12;letter-spacing:2px;
-  -webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:0 3px 0 #0000001c}
-header h1 .r{color:#e53a1f}header h1 .g{color:#25993a}
-.badges{position:relative;z-index:2;display:flex;justify-content:center;gap:5px;margin:10px 0 6px;flex-wrap:wrap}
-.badges b{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fff;
-  border:3px solid #2e9a3a;box-shadow:0 0 0 3px #fff,0 4px 0 2px #1e7a2c40;font-family:NK,sans-serif;font-weight:400;font-size:22px;color:#1f8a32}
-.badges i{width:6px}
-.when{position:relative;z-index:2;display:inline-block;margin:8px 0 0;background:linear-gradient(#ff9a3c,#f2711c);color:#fff;border:3px solid #fff;
-  border-radius:999px;padding:4px 16px;font-size:clamp(14px,4vw,17px);box-shadow:0 3px 0 #c4560f;font-weight:700;max-width:94%}
+/* ===== 頁首：公所主視覺（紅底、燈籠、金字、攤位、親子共讀） ===== */
+header{position:relative;overflow:hidden;text-align:center;padding:16px 16px 0;border-bottom:6px solid #e2b65a;background-color:#8e141c;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%23ff8a70' stroke-opacity='.10' stroke-width='1.6'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Ccircle cx='0' cy='15' r='28'/%3E%3Ccircle cx='60' cy='15' r='28'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 45%,#b01c25 0%,#94151d 50%,#64090f 100%)}
+header img{display:block}
+.lan{position:absolute;top:0;width:clamp(52px,13vw,120px)}.crk{position:absolute;top:0;width:clamp(30px,7vw,70px)}
+.lan.l{left:max(6px,calc(50% - 440px))}.lan.r{right:max(6px,calc(50% - 440px));transform:scaleX(-1)}
+.crk.l{left:max(64px,calc(50% - 310px))}.crk.r{right:max(64px,calc(50% - 310px));transform:scaleX(-1)}
+.dia{position:relative;z-index:2;width:min(300px,50vw);margin:0 auto}
+header h1{position:relative;z-index:2;margin:clamp(52px,14vw,84px) auto 0;width:min(620px,96%)}header h1 img{width:100%}
+.scroll{position:relative;z-index:2;width:min(430px,84%);margin:10px auto 0}
+.when{position:relative;z-index:2;display:inline-block;margin:12px 0 0;background:#fdf3dd;color:#8e141c;border:3px solid #e2b65a;
+  border-radius:999px;padding:4px 16px;font-size:clamp(14px,4vw,17px);font-weight:700;max-width:96%}
 .when span{display:inline-block;white-space:nowrap}
-.back{position:relative;z-index:2;display:inline-block;margin:10px 0 0;color:#2c6a8a;font-size:15px;text-decoration:none;background:#ffffffcc;
+.prog{position:relative;z-index:2;margin:8px 0 0;color:#f7e2a6;font-size:clamp(20px,6vw,26px);letter-spacing:4px}
+.back{position:relative;z-index:2;display:inline-block;margin:8px 0 0;color:#8e141c;font-size:15px;text-decoration:none;background:#f3dc9a;
   border-radius:999px;padding:3px 14px;font-weight:700}
-.field{position:relative;height:110px;margin-top:6px}
-.hill{position:absolute;left:0;bottom:0;width:100%;height:80px}
-.tents{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(330px,66vw);z-index:2}
-.m-left,.m-right{position:absolute;bottom:8px;z-index:3;height:96px;animation:bob 3s ease-in-out infinite}
-.m-left{left:max(4px,calc(50% - 300px))}
-.m-right{right:max(4px,calc(50% - 300px));animation-delay:-1.5s}
+.field{position:relative;display:flex;justify-content:space-between;align-items:flex-end;max-width:760px;margin:12px auto 0}
+.field .st{width:53%;margin-left:-16px}.field .fa{width:42%}
 @keyframes bob{50%{transform:translateY(-6px)}}
-@media(max-width:600px){.m-left,.m-right{height:66px;bottom:6px}.tents{width:54vw}.urgent,.ok{padding-right:16px;padding-bottom:58px}.peek{height:58px}}
-@media (prefers-reduced-motion:reduce){.m-left,.m-right{animation:none}}
+@media(max-width:600px){.urgent,.ok{padding-right:16px;padding-bottom:58px}.peek{height:58px}}
 
 .wrap{max-width:860px;margin:0 auto;padding:18px 14px 110px}
 
@@ -55,7 +46,7 @@ header h1 .r{color:#e53a1f}header h1 .g{color:#25993a}
 
 /* ===== 卡片 ===== */
 .box{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 4px 0 #f0dcc2}
-.box h2{margin:0 0 8px;font-size:21px;font-weight:400}
+.box h2{margin:0 0 8px;font-size:21px;font-weight:400;color:#8e141c}
 .box ol{margin:0;padding-left:22px}
 .box li{margin:5px 0}
 .urgent{background:#fffdf5;border-color:#ffd27a;box-shadow:0 4px 0 #ffd27a;padding-right:96px}
@@ -91,7 +82,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 /* ===== 頁尾：五隻吉祥物站在草地上 ===== */
 footer{margin-top:34px;text-align:center;color:var(--mute);font-size:14px}
 .friends{display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,2vw,14px);
-  background:linear-gradient(transparent 70%,#9fd35f 70%);border-radius:0 0 18px 18px;padding:0 6px 4px}
+  background:linear-gradient(transparent 70%,#a51820 70%);border-radius:0 0 18px 18px;padding:0 6px 4px}
 .friends img{height:clamp(52px,14vw,78px)}
 .friends img:nth-child(odd){animation:bob 3.4s ease-in-out infinite}
 .friends img:nth-child(even){animation:bob 3.4s ease-in-out -1.7s infinite}
@@ -135,49 +126,15 @@ td small,th small{color:var(--mute);font-weight:400}
 </head>
 <body>
 <header>
-  <svg class="bunting" viewBox="0 0 1000 38" preserveAspectRatio="none">
-    <path d="M0 6 Q250 26 500 12 T1000 8" fill="none" stroke="#7a5a44" stroke-width="2"/>
-    <g stroke="#fff" stroke-width="1.5">
-      <polygon points="10,8 40,11 25,34" fill="#e53a1f"/><polygon points="70,13 100,15 85,37" fill="#ffc21f"/>
-      <polygon points="130,16 160,17 145,38" fill="#2fa8e0"/><polygon points="190,18 220,18 205,38" fill="#ef7ab0"/>
-      <polygon points="250,18 280,18 265,38" fill="#36b04a"/><polygon points="310,17 340,16 325,37" fill="#f28a1e"/>
-      <polygon points="370,15 400,14 385,35" fill="#e53a1f"/><polygon points="430,13 460,12 445,33" fill="#ffc21f"/>
-      <polygon points="490,12 520,11 505,32" fill="#2fa8e0"/><polygon points="550,10 580,9 565,30" fill="#ef7ab0"/>
-      <polygon points="610,9 640,8 625,29" fill="#36b04a"/><polygon points="670,8 700,8 685,29" fill="#f28a1e"/>
-      <polygon points="730,8 760,8 745,29" fill="#e53a1f"/><polygon points="790,8 820,8 805,29" fill="#ffc21f"/>
-      <polygon points="850,8 880,8 865,29" fill="#2fa8e0"/><polygon points="910,8 940,8 925,29" fill="#ef7ab0"/>
-      <polygon points="970,8 1000,8 985,29" fill="#36b04a"/>
-    </g>
-  </svg>
-  <svg class="cloud" style="left:4%;top:70px;width:110px" viewBox="0 0 110 40"><path d="M10 38h90c8 0 10-12 0-14 2-12-14-16-20-8-4-14-26-14-30 0-10-6-22 0-20 10-12-2-14 12-20 12z"/></svg>
-  <svg class="cloud" style="right:16%;top:120px;width:80px" viewBox="0 0 110 40"><path d="M10 38h90c8 0 10-12 0-14 2-12-14-16-20-8-4-14-26-14-30 0-10-6-22 0-20 10-12-2-14 12-20 12z"/></svg>
-  <svg class="wheel" viewBox="0 0 220 220"><g fill="none" stroke="#fff" stroke-width="6"><circle cx="110" cy="90" r="70"/><path d="M110 20v140M40 90h140M60 40l100 100M160 40L60 140M110 90l-30 120M110 90l30 120"/></g></svg>
-
-  <div class="subt nk" style="font-size:clamp(15px,4.4vw,20px);margin:0 0 4px">桃園市龜山區116年</div>
-  <h1 class="nk">喜閱<span class="r">龜山</span><br>羊溢<span class="g">幸福</span></h1>
-  <div class="subt nk">親子共讀傳書香・<span class="r">寒冬送暖</span>暖人心</div>
-  <div class="badges"><b>嘉</b><b>年</b><b>華</b><i></i><b>進</b><b>度</b></div>
+  <img class="crk l" src="img/kv_cracker.webp" alt=""><img class="crk r" src="img/kv_cracker.webp" alt="">
+  <img class="lan l" src="img/kv_lantern.webp" alt=""><img class="lan r" src="img/kv_lantern.webp" alt="">
+  <img class="dia" src="img/kv_dia.webp" alt="桃園市龜山區116年">
+  <h1><img src="img/kv_title.webp" alt="喜閱龜山・羊溢幸福"></h1>
+  <img class="scroll" src="img/kv_scroll.webp" alt="親子共讀傳書香・寒冬送暖暖人心活動">
+  <div class="prog nk">嘉年華進度</div>
   <div class="when"><span>116年1月17日（日）9:00–15:00</span> <span>📍 龜山區公所前廣場</span></div><br>
   <a class="back" href="./">‹ 回資訊總入口</a>
-
-  <div class="field">
-    <svg class="hill" viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M0 30 Q250 0 500 22 T1000 18 V80 H0Z" fill="#8fcb52"/><path d="M0 50 Q300 26 600 44 T1000 40 V80 H0Z" fill="#6fb83c"/></svg>
-    <svg class="tents" viewBox="0 0 300 74">
-      <defs>
-        <pattern id="so" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f27a1e"/><rect x="10" width="10" height="10" fill="#fff"/></pattern>
-        <pattern id="sy" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#ffc21f"/><rect x="10" width="10" height="10" fill="#fff"/></pattern>
-        <pattern id="sg" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#2fa84a"/><rect x="10" width="10" height="10" fill="#fff"/></pattern>
-      </defs>
-      <g stroke="#6b4a3a" stroke-width="2.5">
-        <path d="M5 40L50 6l45 34z" fill="url(#so)"/><rect x="11" y="40" width="78" height="32" fill="#fff4d6"/>
-        <path d="M105 40L150 3l45 37z" fill="url(#sy)"/><rect x="111" y="40" width="78" height="32" fill="#fff4d6"/>
-        <path d="M205 40L250 6l45 34z" fill="url(#sg)"/><rect x="211" y="40" width="78" height="32" fill="#fff4d6"/>
-      </g>
-      <g font-family="NK,sans-serif" font-size="20" fill="#4a2a1a" text-anchor="middle"><text x="50" y="63">蔬食</text><text x="150" y="63">遊戲</text><text x="250" y="63">摸彩</text></g>
-    </svg>
-    <img class="m-left" src="img/cv_shu.webp" alt="">
-    <img class="m-right" src="img/cv_rui.webp" alt="">
-  </div>
+  <div class="field"><img class="st" src="img/kv_stalls.webp" alt=""><img class="fa" src="img/kv_family.webp" alt=""></div>
 </header>
 
 <div class="wrap">
@@ -226,7 +183,7 @@ td small,th small{color:var(--mute);font-weight:400}
     </ol>
   </div>
 
-  <div class="sec" style="--c:#d9342a"><span>🧭 還沒規劃的事（12/6 檢視）</span></div>
+  <div class="sec" style="--c:#a51820"><span>🧭 還沒規劃的事（12/6 檢視）</span></div>
   <div class="box gap">
     <h2 class="nk">⚠️ 最危險的 4 件事</h2>
     <ol>
@@ -280,7 +237,7 @@ td small,th small{color:var(--mute);font-weight:400}
       <li>感謝狀與感謝貼文、成果照片（公所核銷用）、檢討會</li></ul></div>
   </div>
 
-  <div class="sec" style="--c:#f27a1e"><span>📅 建議倒數時程</span></div>
+  <div class="sec" style="--c:#a51820"><span>📅 建議倒數時程</span></div>
   <div class="box">
     <ul class="cd">
       <li><time>12/9</time><span><b>籌備會議（週三晚上）</b>：先定費用分攤、平面圖、雨天備案、園遊券結算方式</span></li>
@@ -296,7 +253,7 @@ td small,th small{color:var(--mute);font-weight:400}
     <p class="note">建議 12/9（三）晚上開會先定：平面圖、雨天備案、園遊券結算方式，後面的事才推得動。</p>
   </div>
 
-  <div class="sec" style="--c:#f27a1e"><span>🏕️ 攤位規劃（共 20 攤）</span></div>
+  <div class="sec" style="--c:#a51820"><span>🏕️ 攤位規劃（共 20 攤）</span></div>
   <div class="box">
     <table>
       <tr><th>攤位</th><th>時間</th><th class="n">攤數</th><th class="n">份數</th><th class="n">預算</th></tr>
@@ -338,7 +295,7 @@ td small,th small{color:var(--mute);font-weight:400}
     </div>
   </div>
 
-  <div class="sec" style="--c:#7651a3"><span>👥 工作分組</span></div>
+  <div class="sec" style="--c:#23705c"><span>👥 工作分組</span></div>
   <div class="box">
     <table>
       <tr><th>組別</th><th>負責單位</th><th>工作內容</th></tr>
@@ -352,7 +309,7 @@ td small,th small{color:var(--mute);font-weight:400}
     </table>
   </div>
 
-  <div class="sec" style="--c:#2fa8e0"><span>📝 報名與宣傳</span></div>
+  <div class="sec" style="--c:#b5741a"><span>📝 報名與宣傳</span></div>
   <div class="box">
     <table>
       <tr><td>報名期間</td><td>即日起到 <b>12/27</b></td></tr>
@@ -364,17 +321,17 @@ td small,th small{color:var(--mute);font-weight:400}
     </table>
   </div>
 
-  <div class="sec" style="--c:#f27a1e"><span>🎪 各項工作</span></div>
+  <div class="sec" style="--c:#a51820"><span>🎪 各項工作</span></div>
   <div class="grid" id="list"></div>
 
-  <div class="sec" style="--c:#7651a3"><span>🕘 當天活動流程（10/30 草案 v2，新版本週提供）</span></div>
+  <div class="sec" style="--c:#23705c"><span>🕘 當天活動流程（10/30 草案 v2，新版本週提供）</span></div>
   <div class="box">
     <div class="legend"><span class="t-g">公所</span><span class="t-q">全真道院</span><span class="t-l">🎁 摸彩</span></div>
     <div class="tl" id="tl"></div>
     <p class="note">天幕廣場：舞台節目　市集攤位：物資攤位（公所）、蔬食攤位與其他市集（全真）<br>蔬食攤位 11:00 開放；物資攤位 13:10 起場復。</p>
   </div>
 
-  <div class="sec" style="--c:#e53a1f"><span>🙋 人力配置建議（共 34 人）</span></div>
+  <div class="sec" style="--c:#a51820"><span>🙋 人力配置建議（共 34 人）</span></div>
   <div class="total"><b class="nk">34 人</b> ＝ 舞台表演組 <b>14</b> ＋ 摸彩組 <b>20</b><small>這是早先的建議（當時以 1,200 人、摸彩 300 份估算）；12/9 已改成 7 個工作組，摸彩改為 85 份</small></div>
   <div class="grid">
     <div class="box team" style="--c:#2a5db0">
@@ -417,7 +374,7 @@ td small,th small{color:var(--mute);font-weight:400}
     <p class="note">以上只算舞台和摸彩兩組，不含其他攤位、交通、服務台及安全維護人員。</p>
   </div>
 
-  <div class="sec" style="--c:#c8962e"><span>💰 經費總覽（12/9 會議）</span></div>
+  <div class="sec" style="--c:#b5741a"><span>💰 經費總覽（12/9 會議）</span></div>
   <div class="money">
     <div><small>公所</small><b>400,900</b></div>
     <div class="me"><small>全真</small><b>426,400</b></div>
@@ -441,7 +398,7 @@ td small,th small{color:var(--mute);font-weight:400}
     </table>
   </div>
 
-  <div class="sec" style="--c:#ef7ab0"><span>🎁 摸彩獎品（12/9 定案 85 份）</span></div>
+  <div class="sec" style="--c:#c9281c"><span>🎁 摸彩獎品（12/9 定案 85 份）</span></div>
   <div class="box">
     <table>
       <tr><th>獎項</th><th>獎品</th><th class="n">單份</th><th class="n">份數</th><th class="n">小計</th></tr>
@@ -454,7 +411,7 @@ td small,th small{color:var(--mute);font-weight:400}
     </table>
   </div>
 
-  <div class="sec" style="--c:#2fa8e0"><span>⛺ 兩家帳篷報價比較</span></div>
+  <div class="sec" style="--c:#b5741a"><span>⛺ 兩家帳篷報價比較</span></div>
   <div class="box">
     <table>
       <tr><th>項目</th><th class="n">品嘉活動</th><th class="n">群眾帆布</th></tr>
@@ -469,7 +426,7 @@ td small,th small{color:var(--mute);font-weight:400}
     </table>
   </div>
 
-  <div class="sec" style="--c:#36a14a"><span>📌 12/9 會議待辦 13 項</span></div>
+  <div class="sec" style="--c:#23705c"><span>📌 12/9 會議待辦 13 項</span></div>
   <div class="box">
     <ol>
       <li>確認道親蔬食攤位餐點內容及各攤份數</li>
